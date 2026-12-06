@@ -561,12 +561,24 @@ function sendToGoogle(d){
   });
 }
 
+/* 담당자 문자 알림 (메이크 → 솔라피). 실패해도 등록에는 영향 없음 */
+const SMS_HOOK = "https://hook.eu1.make.com/5rye1t764050hxws5w8lhvmitsdizxcu";
+function notifySms(d){
+  if(!GF.FORM_ID||!SMS_HOOK) return;
+  try{
+    const text='에디션등록 '+(d.kind==='정정'?'(정정) ':'')+d.name.slice(0,10)+' / '+(d.type||'-')+' / '+d.phone;
+    const body=new URLSearchParams({text:text,name:d.name,type:d.type,phone:d.phone,kind:d.kind});
+    fetch(SMS_HOOK,{method:'POST',mode:'no-cors',keepalive:true,body:body}).catch(()=>{});
+  }catch(_){}
+}
+
 $('#reg').addEventListener('submit',async e=>{
   e.preventDefault();
   const d=collect(); if(!validate(d)) return;
   d.kind=editing?'정정':'신규';
   d.src=new URLSearchParams(location.search).get('from')||'';
   $('#submitBtn').disabled=true; $('#sending').style.display='flex';
+  notifySms(d);
   await sendToGoogle(d);
   $('#sending').style.display='none'; $('#submitBtn').disabled=false;
   d.at=new Date().toLocaleString('ko-KR');
