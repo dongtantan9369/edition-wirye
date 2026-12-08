@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=6, user-scalable=yes, viewport-fit=cover">
-<title>호반써밋 에디션 위례 | 선착순 분양 먼저 등록, 상품권 200만원</title>
-<meta name="description" content="위례신도시 48층, 전용 121㎡ 주거형 오피스텔. 선착순 분양 일정이 나오면 먼저 연락드립니다. 새로 계약하시는 분께 상품권 200만원을 드립니다.">
-<meta property="og:title" content="호반써밋 에디션 위례 | 선착순 분양 먼저 등록, 상품권 200만원">
-<meta property="og:description" content="위례신도시 48층, 전용 121㎡ 주거형 오피스텔. 선착순 분양 일정이 나오면 먼저 연락드립니다. 새로 계약하시는 분께 상품권 200만원을 드립니다.">
+<title>호반써밋 에디션 위례 | 선착순 분양 먼저 등록, 추가혜택</title>
+<meta name="description" content="위례신도시 48층, 전용 121㎡ 주거형 오피스텔. 선착순 분양 일정이 나오면 먼저 연락드립니다. 새로 계약하시는 분께 추가혜택을 드립니다.">
+<meta property="og:title" content="호반써밋 에디션 위례 | 선착순 분양 먼저 등록, 추가혜택">
+<meta property="og:description" content="위례신도시 48층, 전용 121㎡ 주거형 오피스텔. 선착순 분양 일정이 나오면 먼저 연락드립니다. 새로 계약하시는 분께 추가혜택을 드립니다.">
 <meta property="og:image" content="https://edition-wirye.com/img/og.jpg">
 <meta property="og:url" content="https://edition-wirye.com/">
 <meta property="og:type" content="website">
@@ -390,6 +390,38 @@ html.gest,html.gest body{touch-action:none;overflow-anchor:none}
 #title{font-size:calc(var(--tv)*1vw)}
 .pk{display:block}
 @media (min-width:860px) and (min-aspect-ratio:1/1){#title{font-size:calc(var(--tv)*.5vw)}.sticky .tel{flex-basis:210px}.sticky .tel b{font-size:20px}#inside img{top:-62%}}
+
+/* ===== 챗봇 ===== */
+#cbOpen{position:fixed;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:52;height:48px;padding:0 18px;border:1px solid rgba(207,174,116,.85);border-radius:24px;background:#0d2018;color:var(--gold2);font:700 16px var(--sans);box-shadow:0 6px 18px rgba(0,0,0,.45);cursor:pointer;transition:opacity .4s,transform .4s}
+#sticky.hide ~ #cbOpen,.zoomed #cbOpen,.cbon #cbOpen{opacity:0;pointer-events:none;transform:translateY(12px)}
+#cb{position:fixed;z-index:60;right:16px;bottom:88px;width:400px;height:min(640px,calc(100vh - 104px));display:flex;flex-direction:column;background:#f5efe3;color:#1b241f;border:1px solid rgba(207,174,116,.7);border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55);font:400 16px/1.6 var(--sans)}
+#cb[hidden]{display:none}
+#cb header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 12px 12px 16px;background:#08140e;color:var(--gold2)}
+#cb header b{font-size:16.5px;font-weight:700}
+#cbExit{flex:none;height:38px;padding:0 16px;border:1px solid rgba(207,174,116,.75);border-radius:19px;background:none;color:var(--gold2);font:700 15px var(--sans);cursor:pointer}
+#cbLog{flex:1 1 0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px 12px 8px;display:flex;flex-direction:column;gap:10px}
+.cbm{max-width:88%;padding:10px 13px;border-radius:14px;word-break:keep-all;overflow-wrap:anywhere}
+.cbm.bot{align-self:flex-start;background:#fff;border:1px solid #e2d8c4;border-top-left-radius:4px}
+.cbm.me{align-self:flex-end;background:#12301f;color:#f5efe3;border-top-right-radius:4px}
+.cbm p{margin:0 0 7px}.cbm p:last-child{margin:0}
+.cbm small{display:block;margin-top:7px;font-size:13px;line-height:1.5;color:#6d6a5f}
+.cbm a{color:#7a5a1e;font-weight:700}
+.cbm table{width:100%;border-collapse:collapse;margin:6px 0;font-size:14.5px;font-variant-numeric:tabular-nums}
+.cbm th,.cbm td{padding:5px 4px;border-bottom:1px solid #e7dfcf;text-align:right;white-space:nowrap}
+.cbm th:first-child,.cbm td:first-child{text-align:left}
+.cbm th{font-weight:700;color:#5c574a}
+.cbm label{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:14.5px;line-height:1.5}
+.cbm label input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:#12301f}
+.cbc{display:flex;flex-wrap:wrap;gap:7px;align-self:flex-start;max-width:100%}
+.cbc button{min-height:42px;padding:8px 14px;border:1px solid #b9a06c;border-radius:21px;background:#fffaf0;color:#3d2f10;font:600 15px/1.35 var(--sans);text-align:left;cursor:pointer}
+.cbc button.y{background:#12301f;border-color:#12301f;color:#f7e7c0}
+.cbc.old{display:none}
+#cbForm{flex:none;display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:#ece4d3;border-top:1px solid #dccfb4}
+#cbIn{flex:1 1 0;min-width:0;height:46px;padding:0 13px;border:1px solid #b9a06c;border-radius:8px;background:#fff;color:#1b241f;font:400 16px var(--sans)}
+#cbForm button{flex:none;height:46px;padding:0 16px;border:0;border-radius:8px;background:#12301f;color:#f7e7c0;font:700 15.5px var(--sans);cursor:pointer}
+@media (max-width:700px){
+  #cb{left:0;right:0;top:0;bottom:auto;width:auto;height:100%;border:0;border-radius:0}
+}
 </style>
 </head>
 <body>
@@ -613,6 +645,13 @@ html.gest,html.gest body{touch-action:none;overflow-anchor:none}
 <div class="sticky hide" id="sticky"><a href="tel:01025089369" class="tel" aria-label="010-2508-9369로 전화하기"><small>전화 상담</small><b>010-2508-9369</b></a><a href="#form" class="btn-gold go">선착순 먼저 등록</a></div>
 <div id="sending"><div class="spin"></div>등록 중입니다…</div>
 <iframe name="gf_target" id="gf_target" style="display:none" title="hidden"></iframe>
+
+<button type="button" id="cbOpen" aria-label="궁금한 점 물어보기">물어보기</button>
+<div id="cb" hidden role="dialog" aria-label="호반써밋 에디션 위례 안내 챗봇">
+  <header><b>호반써밋 에디션 위례 안내</b><button type="button" id="cbExit">나가기</button></header>
+  <div id="cbLog" aria-live="polite"></div>
+  <form id="cbForm" autocomplete="off"><input id="cbIn" type="text" maxlength="200" placeholder="궁금한 것을 적어 주세요" aria-label="질문 적기" enterkeyhint="send"><button type="submit">보내기</button></form>
+</div>
 
 <script>
 /* ===== 움직임 =====
@@ -1095,6 +1134,184 @@ function startEdit(){
   $('#done').style.display='none';$('#again').style.display='none';$('#form').style.display='block';$('#form').scrollIntoView({block:'start'});
 }
 try{if(localStorage.getItem(KEY))$('#again').style.display='flex'}catch(_){}
+
+/* ===== 챗봇: 정해진 질문에 답하고, 먼저 물어본 뒤 이름과 번호를 받는다 ===== */
+(function(){
+const BASIS='공식 홈페이지와 분양광고(2026년 12월 8일 확인) 기준입니다. 계약 전에 분양광고와 계약서를 꼭 확인하세요.';
+const PRICE={'121A':[150860,157570,162600,167630,170140,172660,175170],'121B':[158250,165280,170550,175830,178470,181100,183740]};
+const FLOORS=['9~10층','11~15층','16~23층','25~30층','31~35층','36~40층','41층 이상'];
+const won=v=>{const e=Math.floor(v/10000),m=v%10000;return (e?e+'억':'')+(m?(e?' ':'')+m.toLocaleString('ko-KR')+'만원':(e?'원':''))};
+const ptable='<table><tr><th>층</th><th>121A</th><th>121B</th></tr>'+FLOORS.map((f,i)=>'<tr><td>'+f+'</td><td>'+won(PRICE['121A'][i])+'</td><td>'+won(PRICE['121B'][i])+'</td></tr>').join('')+'</table>';
+/* 번호를 받기 전에 먼저 묻는 말 */
+const OFFER={
+  alarm:{ask:'선착순 일정 알림을 드릴까요?',want:'선착순 일정 알림',done:'일정이 나오면 가장 먼저 문자로 알려 드리겠습니다.'},
+  pay:{ask:'원하시는 타입과 층으로 날짜별 납부표를 문자로 보내 드릴까요? 선착순 일정도 같이 알려 드립니다.',want:'납부표',pick:true,done:'납부표를 정리해서 문자로 보내 드리고, 선착순 일정이 나오면 먼저 알려 드리겠습니다.'},
+  deal:{ask:'최근 실거래를 정리해서 문자로 보내 드릴까요? 선착순 일정도 같이 알려 드립니다.',want:'최근 실거래 자료',done:'최근 실거래를 정리해서 문자로 보내 드리고, 선착순 일정이 나오면 먼저 알려 드리겠습니다.'},
+  talk:{ask:'팀장님이 직접 연락드릴까요? 선착순 일정도 같이 알려 드립니다.',want:'상담 전화',done:'팀장님이 직접 연락드리고, 선착순 일정이 나오면 먼저 알려 드리겠습니다.'}
+};
+const QA={
+ s1:{q:'선착순 분양은 언제 하나요?',a:'<p>아직 일정이 나오지 않았습니다.</p><p>12월 8일 청약, 11일 당첨자 발표, 12일 계약이 끝나고 예비당첨자 순서까지 지난 뒤에, 남는 호실이 있으면 열립니다.</p>',o:'alarm',k:['선착순','언제','일정','잔여','남는','미계약']},
+ s2:{q:'남는 호실이 꼭 나오나요?',a:'<p>아직 알 수 없습니다. 계약이 다 되면 선착순은 열리지 않을 수 있어요.</p><p>그래서 미리 등록해 두시고, 나오면 먼저 연락받으시는 것을 권합니다.</p>',o:'alarm',k:['꼭','나오나','완판','다 팔','마감']},
+ s3:{q:'동과 호수를 고를 수 있나요?',a:'<p>네, 남은 호실 가운데에서 고르실 수 있습니다. 어떤 호실이 남는지는 일정과 함께 안내됩니다.</p>',o:'alarm',k:['동호수','호수','고를','골라','선택','지정']},
+ s4:{q:'청약에 떨어졌는데 선착순으로 살 수 있나요?',a:'<p>선착순 계약은 하실 수 있습니다. 다만 청약에 떨어지신 분이라고 먼저 드리는 순서는 없습니다.</p><p>그리고 상품권 200만원은 이미 청약을 넣으신 분은 해당되지 않습니다.</p>',k:['떨어','낙첨','탈락','미당첨']},
+ s5:{q:'청약통장이 필요한가요?',a:'<p>필요 없습니다. 만 19세 이상이면 되고, 집이 있어도, 어디에 사셔도 됩니다.</p>',k:['통장','자격','나이','다주택','거주지','누구나']},
+ m1:{q:'분양가는 얼마인가요?',a:'<p>전용 121㎡ 기준이고 부가세가 포함된 금액입니다.</p>'+ptable,k:['분양가','가격','얼마','금액','평당']},
+ m2:{q:'계약할 때 얼마가 필요한가요?',a:'<p>계약하는 날은 1,000만원입니다.</p><p>계약금은 분양가의 5%인데, 나머지는 계약하고 30일 안에 냅니다.</p><p>예) 121A 9~10층: 계약하는 날 1,000만원, 30일 안에 6,543만원. 합쳐서 7,543만원입니다.</p>',o:'pay',k:['계약금','천만','1000만','1,000만','처음','초기']},
+ m3:{q:'그다음에는 언제 얼마를 내나요?',a:'<p>중도금 60%를 여섯 번에 나눠 10%씩, 잔금 35%는 입주할 때 냅니다.</p><p>중도금 날짜(예정): 2027년 8월 13일, 2028년 4월 14일, 2028년 12월 14일, 2029년 9월 14일, 2030년 4월 15일, 2030년 11월 14일</p><p>예) 121A 9~10층: 중도금 한 번에 1억 5,086만원, 잔금 5억 2,801만원</p>',o:'pay',k:['중도금','잔금','납부','일정표','언제 내','낼 돈','스케줄']},
+ m4:{q:'중도금 대출이 되나요?',a:'<p>분양가의 60%까지 중도금 대출을 알선할 예정이고, 이자후불제입니다.</p><p>이자후불제는 중도금 이자를 호반건설이 먼저 내 주고, 잔금 낼 때 한꺼번에 갚는 방식입니다. 이자가 없다는 뜻은 아닙니다.</p><p>대출이 되는지, 얼마까지 되는지는 사람마다 다릅니다. 대출이 안 되면 직접 내셔야 하고, 그 이유로 계약을 물릴 수는 없습니다.</p>',k:['중도금 대출','중도금대출','이자','후불','무이자']},
+ m5:{q:'잔금 대출은 얼마나 나오나요?',a:'<p>공식 홈페이지에는 LTV 최대 70% 가능(예정)이라고 안내되어 있습니다.</p><p>실제 금액은 입주 때 정책과 본인 소득에 따라 달라집니다.</p>',o:'talk',k:['잔금 대출','잔금대출','ltv','담보','대출 얼마','대출']},
+ m6:{q:'분양가 말고 더 드는 돈이 있나요?',a:'<p>세 가지입니다.</p><p>1) 옵션(고르는 분만): 2,400만원에서 1억 2,900만원</p><p>2) 취득세와 등기 비용: 분양가에 들어 있지 않습니다</p><p>3) 계약서 인지세: 35만원을 호반건설과 반씩</p>',k:['더 드는','추가 비용','취득세','세금','등기','인지세','부대']},
+ m7:{q:'옵션은 어떤 것이 있나요?',a:'<p>기본(스탠다드)은 추가 비용이 없습니다. 다만 현관 중문은 기본에 들어 있지 않습니다.</p><table><tr><th>옵션</th><th>121A</th><th>121B</th></tr><tr><td>스탠다드 베이직</td><td>2,400만원</td><td>2,400만원</td></tr><tr><td>레지던스 베이직</td><td>4,200만원</td><td>3,900만원</td></tr><tr><td>아틀리에 베이직</td><td>4,500만원</td><td>4,800만원</td></tr><tr><td>아틀리에 시그니처</td><td>1억 300만원</td><td>9,600만원</td></tr><tr><td>레지던스 프레스티지</td><td>1억 2,900만원</td><td>1억 600만원</td></tr></table><p>무엇이 달라지는지는 갤러리 전시 세대에서 직접 보시는 것이 가장 정확합니다.</p>',k:['옵션','유상','중문','마감','인테리어','확장']},
+ g1:{q:'상품권 200만원은 누가 받나요?',a:'<p>이 페이지에 먼저 등록하시고, 선착순 분양으로 새로 계약하시는 분께 드립니다.</p><p>호반건설에서 드리는 혜택 외에 저희가 따로 마련한 추가 혜택입니다.</p>',o:'alarm',k:['상품권','200만','혜택','사은품','선물','이벤트']},
+ g2:{q:'이미 청약을 넣었는데 받을 수 있나요?',a:'<p>죄송합니다. 이미 청약을 넣으신 분은 해당되지 않습니다.</p>',k:['이미 청약','청약했','청약 넣었','당첨됐','당첨자']},
+ g3:{q:'상품권은 언제 받나요?',a:'<p>계약을 마치고 계약금을 모두 내신 뒤에 드립니다. 확인되면 한 분 한 분 연락드립니다.</p>',k:['언제 받','언제 주','지급','받는 때']},
+ g4:{q:'등록하면 꼭 계약해야 하나요?',a:'<p>아닙니다. 등록은 소식을 먼저 받는 것이고, 계약은 일정이 나온 뒤에 정하시면 됩니다.</p>',o:'alarm',k:['꼭 계약','의무','부담','취소 가능','등록만']},
+ h1:{q:'어디에, 얼마나 크게 짓나요?',a:'<p>경기도 하남시 학암동 648, 648-1 (위례신도시)입니다.</p><p>지하 2층에서 지상 48층, 4개 동, 주거형 오피스텔 576실입니다.</p><p>시행과 시공은 호반건설, 입주는 2031년 2월 예정입니다.</p>',k:['위치','어디','주소','규모','몇 층','48층','세대','576','입주','시공','건설사','언제 입주']},
+ h2:{q:'121A와 121B는 뭐가 다른가요?',a:'<p>크기는 거의 같습니다. A는 전용 121.91㎡ 284실, B는 121.76㎡ 284실입니다.</p><p>A는 침실 셋에 팬트리 둘이고 2호, 3호 라인입니다.</p><p>B는 침실 셋에 알파룸이 있어 방 넷으로 쓸 수 있고 1호, 4호 라인입니다. 값은 층에 따라 A보다 7,390만원에서 8,570만원 높습니다.</p>',k:['121a','121b','a타입','b타입','타입','차이','평면','알파룸','방 몇','방이 몇','몇 평','평수','면적']},
+ h3:{q:'어느 쪽을 보나요?',a:'<p>1호와 2호 라인은 남동향, 3호와 4호 라인은 남서향입니다.</p><p>산이 보이는 쪽과 도시 야경이 보이는 쪽으로 나뉩니다. 집에 오래 계시는 분과 야경을 좋아하시는 분의 답이 다릅니다.</p>',o:'talk',k:['뷰','전망','조망','향','남향','남동','남서','롯데타워','남한산성','야경']},
+ h4:{q:'천장은 얼마나 높나요?',a:'<p>거실과 침실 기준 2.53m이고, 가운데 우물천장은 2.68m입니다. 옵션에 따라 달라질 수 있습니다.</p>',k:['천장','층고','천정']},
+ h5:{q:'주차는요?',a:'<p>오피스텔 몫으로 1,035대, 한 집에 1.79대입니다. 상가와 운동시설 주차는 따로입니다.</p><p>입주민 주차장은 지상 1층에서 7층입니다.</p>',k:['주차','차 몇','자주식']},
+ h6:{q:'커뮤니티에는 뭐가 있나요?',a:'<p>더 라운지라는 이름으로 들어옵니다.</p><p>수영장과 키즈풀, 사우나(더 테르메), 피트니스(더 피지크), 골프 라운지, 시네마 라운지, 도서관(더 페이지), 카페테리아(더 살롱), 키즈 아틀리에, 스터디룸 등이 있고 8층에는 야외 정원이 있습니다.</p><p>수영장, 피트니스, 골프 같은 운동시설은 입주민 전용이 아니라 따로 운영되는 유료 시설이고, 외부인도 이용할 수 있습니다.</p>',k:['커뮤니티','수영장','사우나','피트니스','헬스','골프','라운지','도서관','유료','정원','키즈']},
+ h7:{q:'모델하우스는 어디인가요?',a:'<p>서울 서초구 양재대로2길 18, 호반파크 2관입니다. 위례 현장이 아니니 헷갈리지 마세요.</p><p>주차는 호반파크 1관 지하주차장을 쓰시면 됩니다.</p>',k:['모델하우스','갤러리','홍보관','견본','방문','구경','양재']},
+ l1:{q:'지하철이 가까운가요?',a:'<p>가장 가까운 것은 위례선 트램 북위례역(예정)으로 걸어서 5분쯤입니다.</p><p>트램은 5호선 마천역에서 8호선 복정역, 남위례역으로 이어집니다. 개통 준비 중이고 시기는 아직 정해지지 않았습니다.</p><p>위례신사선은 계획 단계입니다. 지금 다니는 가장 가까운 지하철은 5호선 마천역으로 1km 안쪽입니다.</p>',k:['지하철','트램','역','교통','위례선','위례신사','마천','복정','버스','출퇴근']},
+ l2:{q:'학교는요?',a:'<p>초등학생은 위례숲초등학교에 배정될 예정이고, 중학교는 위례중이 있는 학구입니다.</p><p>고등학교는 하남시가 비평준화 지역이라 교육지원청에 확인하셔야 합니다.</p>',k:['학교','초등','중학','고등','학군','학원','초품아']},
+ l3:{q:'주변에 뭐가 있나요?',a:'<p>스타필드시티 위례와 트랜짓몰, 위례호수공원, 하남시 위례도서관, 위례복합체육센터가 가깝습니다.</p><p>바로 옆에는 의료복합타운(위례성심병원)이 예정되어 있습니다.</p>',k:['주변','근처','스타필드','공원','병원','마트','편의','인프라','생활']},
+ l4:{q:'건물 아래 상가는 어떻게 되나요?',a:'<p>지하에 판매시설이 들어옵니다. 갤러리에서는 분양하지 않을 거라고 안내받았지만 확정된 공고는 아닙니다.</p>',o:'talk',k:['상가','판매시설','가게','점포']},
+ l5:{q:'주변 시세는 얼마인가요?',a:'<p>같은 학암동 아파트 실거래입니다.</p><p>위례호반써밋 전용 101㎡: 9월에 17억 4,500만원, 17억 9,000만원, 18억 9,000만원</p><p>위례우미린 전용 119㎡: 7월에 18억 5,000만원</p><p>위례포레자이 전용 131㎡: 8월에 17억 9,000만원</p><p>에디션 121㎡는 15억 860만원에서 18억 3,740만원입니다. 다만 오피스텔과 아파트는 전용면적이 같아도 서비스 면적과 세금이 달라서, 숫자만으로 싸다 비싸다 하기는 어렵습니다.</p>',n:'국토교통부 실거래가, 2026년 12월 4일 확인. 실거래는 매달 바뀝니다.',o:'deal',k:['시세','실거래','주변 아파트','비싼','싼','저렴','매매가','호가']},
+ l6:{q:'송파 더 그리드와 비교하면요?',a:'<p>그리드 전용 119㎡ 분양가는 18억 5,711만원에서 21억 5,595만원이었습니다.</p><p>에디션 121㎡는 15억 860만원에서 18억 3,740만원입니다.</p><p>다만 그리드는 서울 송파구이고 에디션은 하남시라서 단순히 비교하기는 조심스럽습니다.</p><p><a href="https://blog.naver.com/team_leader_jo/224504412543" target="_blank" rel="noopener">자세한 비교 글 보기</a></p>',n:'그리드 분양가: 뉴시스 2026년 9월 10일 보도.',k:['그리드','힐스테이트','송파','비교']},
+ l7:{q:'앞으로 오를까요?',a:'<p>오른다, 내린다를 제가 약속드릴 수는 없습니다.</p><p>주변에 무엇이 들어오는지, 지금 거래가 어떤지는 팀장님이 직접 설명드립니다.</p>',o:'talk',k:['오를','오르','전망','투자','차익','프리미엄','피','수익','가치']},
+ c1:{q:'계약하고 나서 팔 수 있나요?',a:'<p>입주해서 등기를 마칠 때까지는 팔 수 없습니다.</p><p>하남시가 투기과열지구라서 그렇고, 부부 공동명의로 바꾸는 것과 증여도 안 됩니다. 상속만 됩니다.</p><p>2031년 입주 때까지 가져가셔야 한다는 뜻이니 꼭 알고 정하세요.</p>',k:['전매','팔 수','되팔','양도','명의','공동명의','증여','매도']},
+ c2:{q:'계약한 뒤에 취소하면 어떻게 되나요?',a:'<p>내 사정으로 취소하면 계약서에 따라 위약금을 뗍니다. 자세한 내용은 계약하실 때 알 수 있습니다.</p>',k:['취소','해약','해지','위약','환불','물릴']},
+ c3:{q:'실제로 살아야 하나요? 세를 줄 수 있나요?',a:'<p>실거주 의무는 없고, 등기한 뒤에는 세를 줄 수 있습니다.</p><p>중도금 대출을 받으셨다면 등기와 은행 담보 설정이 끝나기 전에는 임대차 계약을 할 수 없습니다.</p>',k:['실거주','거주 의무','전세','월세','임대','세를','세 놓']},
+ c4:{q:'집이 한 채 더 생기는 건가요?',a:'<p>아파트 청약을 넣을 때는 오피스텔을 주택 수로 세지 않습니다. 청약통장도 그대로 쓸 수 있습니다.</p><p>하지만 세금에서 주택으로 보는지는 다른 문제입니다. 이미 집이 있으시면 계약 전에 세무사와 꼭 확인하세요.</p>',o:'talk',k:['주택 수','주택수','무주택','한 채','1주택','다주택','양도세','보유세']},
+ c5:{q:'계약할 때 뭘 가져가나요?',a:'<p>계약금 입금 확인증, 주민등록등본, 인감도장과 인감증명서(용도: 오피스텔 계약용), 신분증입니다.</p><p>선착순 때는 달라질 수 있어서, 일정이 나오면 다시 안내드립니다.</p>',o:'alarm',k:['서류','준비물','가져','인감','등본','구비']},
+ c6:{q:'돈은 어디로 보내나요?',a:'<p>계약서에 적힌 계좌로만 보내셔야 합니다. 다른 계좌나 현장에서 직원에게 현금으로 내면 분양대금으로 인정되지 않습니다.</p><p>챗봇이나 문자로 계좌를 알려 드리는 일은 없습니다.</p>',k:['계좌','입금','송금','어디로','보내']}
+};
+const CAT=[['선착순은 언제 하나요',['s1','s2','s3','s4','s5']],['얼마 있으면 되나요',['m1','m2','m3','m4','m5','m6','m7']],['상품권 200만원',['g1','g2','g3','g4']],['어떤 집인가요',['h1','h2','h3','h4','h5','h6','h7']],['살기 어떤가요',['l1','l2','l3','l4','l5','l6','l7']],['계약 전 꼭 볼 것',['c1','c2','c3','c4','c5','c6']]];
+const catOf=id=>CAT.findIndex(c=>c[1].includes(id));
+const YES=/^(네|넵|넹|넴|예|옙|응|웅|엉|어|ㅇ|ㅇㅇ|ㅇㅋ|ok|okay|yes|y|좋아|좋습니다|그래|그럼요|당연|물론|받을|부탁|알려|보내|해 ?주세요|주세요|원해|콜)/i;
+const NO=/^(아니|아뇨|아닙|ㄴ|ㄴㄴ|노|no|n$|괜찮|됐|싫|안 ?받|안 ?해|나중|다음에|필요 ?없)/i;
+const LKEY='edition_wirye_chat_v1';
+const box=$('#cb'),log=$('#cbLog'),inp=$('#cbIn');
+let lead=null,pend=null,draft={},asked=0,answered=0,started=false,hist=[];
+try{lead=JSON.parse(localStorage.getItem(LKEY)||'null')}catch(_){}
+const esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function down(){requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight})}
+function retire(){log.querySelectorAll('.cbc').forEach(c=>c.classList.add('old'))}
+function bot(html){const d=document.createElement('div');d.className='cbm bot';d.innerHTML=html;log.appendChild(d);down();return d}
+function me(t){retire();const d=document.createElement('div');d.className='cbm me';d.textContent=t;log.appendChild(d);down()}
+function chips(list){const w=document.createElement('div');w.className='cbc';list.forEach(([t,fn,y])=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(y)b.className='y';b.addEventListener('click',()=>{me(t);fn()});w.appendChild(b)});log.appendChild(w);down()}
+function menu(){chips(CAT.map((c,i)=>[c[0],()=>cat(i)]).concat([['팀장님께 직접 물어보기',()=>offer('talk')]]))}
+function cat(i){bot('<p>아래에서 골라 주세요.</p>');chips(CAT[i][1].map(id=>[QA[id].q,()=>answer(id)]).concat([['처음으로',home]]))}
+function home(){bot('<p>궁금한 것을 눌러 보세요. 직접 적으셔도 됩니다.</p>');menu()}
+function more(id){const i=catOf(id);chips(CAT[i][1].filter(x=>x!==id).slice(0,4).map(x=>[QA[x].q,()=>answer(x)]).concat([['처음으로',home]]))}
+function answer(id){
+  const q=QA[id];answered++;hist.push(q.q);
+  bot(q.a+'<small>'+(q.n?q.n+' ':'')+BASIS+'</small>');
+  if(q.o) return offer(q.o,id);
+  if(!lead&&answered>=2&&asked===0) return offer('alarm',id);   // 두 번 답한 뒤에 한 번만 먼저 여쭤봄
+  more(id);
+}
+function offer(kind,id){
+  const o=OFFER[kind];asked++;pend={step:'ask',kind,id};
+  bot('<p>'+o.ask+'</p>');
+  chips([['네',yes,true],['괜찮아요',no]]);
+}
+function yes(){
+  const o=OFFER[pend.kind];draft={want:o.want,kind:pend.kind,id:pend.id,exit:pend.exit,ask:pend.ask};
+  if(o.pick){pend={step:'type'};bot('<p>어느 타입으로 볼까요?</p>');chips([['121A',()=>pickType('121A')],['121B',()=>pickType('121B')],['아직 못 정했어요',()=>pickType('')]]);return}
+  who();
+}
+function pickType(t){draft.type=t;pend={step:'floor'};bot('<p>몇 층쯤을 생각하세요?</p>');chips(FLOORS.map(f=>[f,()=>pickFloor(f)]).concat([['아직 못 정했어요',()=>pickFloor('')]]))}
+function pickFloor(f){draft.floor=f;who()}
+function who(){
+  if(lead){draft.name=lead.name;draft.phone=lead.phone;return send(true)}
+  pend={step:'name'};bot('<p>받으실 분 성함을 알려 주세요.</p>');inp.placeholder='성함';inp.focus();
+}
+function no(){
+  if(pend&&pend.exit){pend=null;return close()}
+  const id=pend&&pend.id;pend=null;inp.placeholder='궁금한 것을 적어 주세요';
+  bot('<p>네, 알겠습니다. 더 궁금한 것이 있으면 골라 주세요.</p>');
+  if(id) more(id); else menu();
+}
+const telOf=t=>{const m=t.replace(/[^0-9]/g,'').match(/01[016789]\d{7,8}/);return m?m[0].replace(/(\d{3})(\d{3,4})(\d{4})/,'$1-$2-$3'):''};
+const nameOf=t=>t.replace(/[0-9\-]/g,' ').replace(/(입니다|이에요|예요|이요|이고|요)$/,'').replace(/\s+/g,' ').trim();
+function gotName(t){
+  const tel=telOf(t),nm=nameOf(t);
+  if(nm.length<2||nm.length>20){bot('<p>성함을 두 글자 이상으로 적어 주세요.</p>');return}
+  draft.name=nm;
+  if(tel){draft.phone=tel;return consent()}
+  pend={step:'phone'};bot('<p>'+esc2(nm)+'님, 문자를 받으실 휴대폰 번호를 알려 주세요.</p>');inp.placeholder='휴대폰 번호';inp.inputMode='tel';
+}
+function gotPhone(t){
+  const tel=telOf(t);
+  if(!tel){bot('<p>휴대폰 번호를 다시 확인해 주세요. 예) 010-1234-5678</p>');return}
+  draft.phone=tel;consent();
+}
+function consent(){
+  pend={step:'consent'};inp.placeholder='궁금한 것을 적어 주세요';inp.inputMode='text';inp.blur();
+  bot('<p>'+esc2(draft.name)+'님, '+draft.phone+' 번호로 보내 드릴게요.</p><p>이름과 휴대폰 번호는 분양 안내와 상담에만 쓰고 1년 뒤 지웁니다. (수집: 분양 안내 담당 010-2508-9369) 동의하지 않으실 수 있고, 그러면 문자를 보내 드릴 수 없습니다.</p><label><input type="checkbox" id="cbMkt"> [선택] 분양 소식과 이벤트 문자도 받겠습니다</label>');
+  chips([['동의하고 받기',()=>send(false),true],['취소',()=>{pend=null;draft={};bot('<p>취소했습니다. 남겨 주신 내용은 저장하지 않았습니다.</p>');menu()}]]);
+}
+async function send(again){
+  const mk=$('#cbMkt');const d={kind:again?'챗봇 추가':'챗봇',name:draft.name,phone:draft.phone,type:draft.type||'',
+    memo:'[챗봇] 요청: '+draft.want+(draft.type||draft.floor?' ('+[draft.type,draft.floor].filter(Boolean).join(' ')+')':'')+(draft.ask?' / 적은 질문: '+draft.ask:'')+(hist.length?' / 본 질문: '+hist.slice(-6).join(', '):''),
+    mkt:mk&&mk.checked?'동의':'미동의',src:(new URLSearchParams(location.search).get('from')||'')+' 챗봇'};
+  d.memo=d.memo.slice(0,480);
+  const o=OFFER[draft.kind],wasExit=draft.exit;pend=null;
+  if(!again){ try{ if(GF.FORM_ID&&SMS_HOOK) fetch(SMS_HOOK,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({text:'에디션챗봇 '+d.name.slice(0,10)+' / '+draft.want+' / '+d.phone,name:d.name,type:draft.want,phone:d.phone,kind:'챗봇'})}).catch(()=>{}) }catch(_){} }
+  await sendToGoogle(d);
+  lead={name:d.name,phone:d.phone};try{localStorage.setItem(LKEY,JSON.stringify(lead))}catch(_){}
+  draft={};
+  bot('<p>'+(again?esc2(lead.name)+'님, 남겨 주신 번호로 보내 드릴게요. ':'등록되었습니다. ')+o.done+'</p>'+(GF.FORM_ID?'':'<small>시험 화면이라 실제로 저장되지는 않았습니다.</small>'));
+  if(wasExit){chips([['나가기',close],['더 물어보기',home]]);return}
+  bot('<p>더 궁금한 것이 있으면 골라 주세요.</p>');menu();
+}
+function find(t){
+  const s=t.toLowerCase().replace(/\s+/g,' ');let best=null,score=0;
+  for(const id in QA){let n=0;for(const k of QA[id].k) if(s.includes(k)) n+=k.length; if(n>score){score=n;best=id}}
+  return score>=2?best:null;
+}
+function typed(t){
+  me(t);
+  if(pend){
+    if(pend.step==='ask'){ if(YES.test(t)) return yes(); if(NO.test(t)) return no(); }
+    else if(pend.step==='name') return gotName(t);
+    else if(pend.step==='phone') return gotPhone(t);
+    else if(pend.step==='consent'){ if(/^(동의|네|넵|예|응|ㅇㅇ|ㅇ)/.test(t)) return send(false); bot('<p>위의 동의하고 받기를 눌러 주세요.</p>');return }
+    else if(pend.step==='type'){ const m=t.toUpperCase().match(/121 ?([AB])|^([AB])/); return pickType(m?'121'+(m[1]||m[2]):'') }
+    else if(pend.step==='floor'){ const n=parseInt(t,10); const f=isNaN(n)?'':FLOORS[[10,15,23,30,35,40,99].findIndex(x=>n<=x)]||''; return pickFloor(f) }
+  }
+  if(/^(처음|메뉴|홈)/.test(t)) return home();
+  if(/(나가|종료|닫아|끝)/.test(t)&&t.length<8) return exit();
+  const id=find(t);
+  if(id){pend=null;return answer(id)}
+  hist.push('(직접 적음) '+t.slice(0,60));asked++;
+  pend={step:'ask',kind:'talk',ask:t.slice(0,120)};
+  bot('<p>이 질문은 팀장님이 직접 답해 드릴게요. 연락드릴까요?</p><small>급하시면 바로 전화 주세요. <a href="tel:01025089369">010-2508-9369</a></small>');
+  chips([['네',yes,true],['괜찮아요',no]]);
+}
+/* 나가기: 번호를 남기지 않은 분께는 한 번 더 여쭤본다 */
+function exit(){
+  if(lead||(pend&&pend.exit)){pend=null;return close()}
+  retire();pend={step:'ask',kind:'alarm',exit:true};
+  bot('<p>나가시기 전에 하나만 여쭤볼게요. 선착순 일정 알림을 드릴까요?</p>');
+  chips([['네',yes,true],['아니요, 나갈게요',no]]);
+}
+function fitBox(){ if(window.innerWidth>700||!window.visualViewport){box.style.height=box.style.top='';return} box.style.height=visualViewport.height+'px';box.style.top=visualViewport.offsetTop+'px';down() }
+function open(){
+  box.hidden=false;root.classList.add('cbon');fitBox();
+  if(!started){started=true;bot('<p>안녕하세요. 호반써밋 에디션 위례 안내입니다.</p><p>궁금한 것을 눌러 보세요. 직접 적으셔도 됩니다.</p>');menu()}
+  down();
+}
+function close(){box.hidden=true;root.classList.remove('cbon');inp.blur();pend=null}
+$('#cbOpen').addEventListener('click',open);
+$('#cbExit').addEventListener('click',exit);
+$('#cbForm').addEventListener('submit',e=>{e.preventDefault();const t=inp.value.trim();if(!t)return;inp.value='';typed(t)});
+if(window.visualViewport){visualViewport.addEventListener('resize',()=>{if(!box.hidden)fitBox()});visualViewport.addEventListener('scroll',()=>{if(!box.hidden)fitBox()})}
+/* 챗봇 안에서는 페이지의 손가락 조절이 끼어들지 않게 한다 */
+for(const el of [box,$('#cbOpen')]) for(const n of ['touchstart','touchmove','touchend','touchcancel','wheel']) el.addEventListener(n,e=>e.stopPropagation(),{passive:true});
+})();
 </script>
 </body>
 </html>
