@@ -374,7 +374,7 @@ html.gest,html.gest body{touch-action:none;overflow-anchor:none}
 @media (prefers-reduced-motion:reduce){.kin .g,.btn-gold::after,.air{animation:none!important}.js .kin .ln>b,.js .rv,.js .dr,.js .tower li,.js .pop,.js .slide,.js .lift{transition-duration:.01s;transition-delay:0s}}
 
 /* 에디션위례 */
-.uview img{border-radius:4px}.uview .iso{width:auto;height:auto;max-width:100%;max-height:100%;inset:0;margin:auto;padding:12px;background:#fff}
+.uview .plan{width:auto;height:auto;max-width:100%;max-height:100%;inset:0;margin:auto;padding:12px;background:#fff;border-radius:4px}
 .sticky .tel{flex-basis:152px}.sticky .tel b{font-size:17.5px}
 .sticky .btn-gold{font-size:17px}
 .types{grid-template-columns:1fr 1fr}.type img{height:96px}
@@ -542,12 +542,12 @@ html.gest,html.gest body{touch-action:none;overflow-anchor:none}
 <div id="units">
 <section class="scene unit" style="--len:3.4"><div class="pin"><div class="ubig" aria-hidden="true">121A</div><div class="safe">
   <header><h3>121A</h3><p>284실<br>침실 셋에 팬트리 둘</p></header>
-  <div class="uview"><img class="iso" src="img/plana.webp" loading="lazy" decoding="async" alt="121A 평면"></div>
+  <div class="uview"><img class="iso" src="img/isoa.webp" loading="lazy" decoding="async" alt="121A 입체 평면"><img class="plan" src="img/plana.webp" loading="lazy" decoding="async" alt="121A 평면도"></div>
   <dl class="uspec"><div><dt>전용면적</dt><dd>121.91㎡<small>36.9평</small></dd></div><div><dt>계약면적</dt><dd>300.79㎡<small>91.0평</small></dd></div><div><dt>발코니</dt><dd>앞쪽 3곳<small></small></dd></div><div><dt>라인</dt><dd>2호, 3호<small></small></dd></div></dl></div></div></section>
 <div class="rest" aria-hidden="true"><i></i></div>
 <section class="scene unit" style="--len:3.4"><div class="pin"><div class="ubig" aria-hidden="true">121B</div><div class="safe">
   <header><h3>121B</h3><p>284실<br>침실 셋에 알파룸까지</p></header>
-  <div class="uview"><img class="iso" src="img/planb.webp" loading="lazy" decoding="async" alt="121B 평면"></div>
+  <div class="uview"><img class="iso" src="img/isob.webp" loading="lazy" decoding="async" alt="121B 입체 평면"><img class="plan" src="img/planb.webp" loading="lazy" decoding="async" alt="121B 평면도"></div>
   <dl class="uspec"><div><dt>전용면적</dt><dd>121.76㎡<small>36.8평</small></dd></div><div><dt>계약면적</dt><dd>299.39㎡<small>90.6평</small></dd></div><div><dt>발코니</dt><dd>앞뒤로<small></small></dd></div><div><dt>라인</dt><dd>1호, 4호<small></small></dd></div></dl></div></div></section>
 
 </div>
@@ -605,8 +605,8 @@ html.gest,html.gest body{touch-action:none;overflow-anchor:none}
       <input class="inp" id="f_addr" name="addr" type="text" placeholder="동네만  예) 송파구 장지동" autocomplete="off"><div class="err" data-for="f_addr">사시는 동네를 적어 주세요.</div></div>
     <div class="card"><p class="q">관심 타입 <span class="req">필수</span></p>
       <div class="types" id="f_type">
-        <label class="type"><input type="checkbox" name="type" value="121A"><img src="img/plana.webp" alt="" loading="lazy"><b>121A</b><small>121.91㎡</small></label>
-        <label class="type"><input type="checkbox" name="type" value="121B"><img src="img/planb.webp" alt="" loading="lazy"><b>121B</b><small>121.76㎡</small></label>
+        <label class="type"><input type="checkbox" name="type" value="121A"><img src="img/isoa.webp" alt="" loading="lazy"><b>121A</b><small>121.91㎡</small></label>
+        <label class="type"><input type="checkbox" name="type" value="121B"><img src="img/isob.webp" alt="" loading="lazy"><b>121B</b><small>121.76㎡</small></label>
       </div><div class="err" data-for="f_type">관심 타입을 하나 이상 골라 주세요.</div></div>
     <div class="card"><p class="q">계약 의사 <span class="req">필수</span></p>
       <div class="chips" id="f_intent"><label class="chip"><input type="radio" name="intent" value="있다"><span>있다</span></label><label class="chip"><input type="radio" name="intent" value="고민중"><span>고민중</span></label><label class="chip"><input type="radio" name="intent" value="없다"><span>없다</span></label></div><div class="err" data-for="f_intent">계약 의사를 골라 주세요.</div></div>
