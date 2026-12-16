@@ -114,9 +114,13 @@ section{padding:64px 0}
 /* 위치 */
 .map{margin-top:22px;border-radius:10px;overflow:hidden;background:#fff}
 .map img{width:100%;aspect-ratio:1.05;object-fit:cover;object-position:60% 20%;transform:scale(1.75);transform-origin:78% 14%}
-.near{margin-top:10px}
-.near li{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid #c5cac8}
-.near span{color:var(--mute);text-align:right}.near b{font-weight:650}
+.near{margin-top:16px}
+.near li{position:relative;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid #c5cac8}
+.near li::after{content:"";position:absolute;left:0;bottom:-2px;width:var(--w);height:3px;background:var(--pool);transform-origin:0 0}
+.js .near li::after{transform:scaleX(0);transition:transform 1.5s cubic-bezier(.16,1,.3,1) .3s}.js .near li.in::after{transform:none}
+.near span{font-size:17px;font-weight:600;line-height:1.4}.near small{display:block;font-size:14.5px;font-weight:400;color:var(--mute)}
+.near b{font:500 24px/1.2 var(--serif);white-space:nowrap;color:var(--pool)}
+.place{padding-top:0}.all{margin-top:26px;border-top:1px solid var(--line)}.all .zones{margin:0}
 
 /* 계약 */
 .faq{margin-top:20px;border-top:2px solid var(--ink)}
@@ -172,17 +176,18 @@ footer hr{height:1px;margin:26px 0;border:0;background:rgba(255,255,255,.2)}
 /* ===== 움직임 ===== */
 html,body{overflow-x:clip}
 /* 첫 장면: 낮 → 밤 → 불 켜짐 → 창문 안으로 */
-.film{position:relative;height:420vh;height:calc(var(--u,1svh)*420);background:var(--ink);color:#fff}
+.film{position:relative;height:330vh;height:calc(var(--u,1svh)*330);background:var(--ink);color:#fff}
 .tour .pin{background:var(--ink)}
-.film .pin,.tour .pin{position:sticky;top:0;height:100vh;height:calc(var(--u,1svh)*100);overflow:hidden}
+.film .pin,.tour .pin,.rise .pin,.rail .pin{position:sticky;top:0;height:100vh;height:calc(var(--u,1svh)*100);overflow:hidden}
 #cam{position:absolute;inset:0;will-change:transform}
 #cam>img,#lw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 #hNight,#hFront{opacity:0}#lw{position:absolute;inset:0;overflow:hidden;transform:translateY(100%);will-change:transform}#hLight{transform:translateY(-100%);will-change:transform}
 #title{position:absolute;left:0;right:0;bottom:57.5%;text-align:center;font-size:15.4vw;line-height:1.08;color:#fff;will-change:transform}
 #title small{display:block;font-size:.5em;letter-spacing:.06em;margin-bottom:.1em}
 #title i{display:inline-block;font-style:normal}
-.js #title i{animation:rise 1.2s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.15s + var(--n)*.07s)}
-@keyframes rise{from{transform:translateY(90%);opacity:0}}
+.js #title i{opacity:0}.js .film.on #title i{opacity:1;animation:rise 1.2s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n)*.07s)}
+#title i{background:linear-gradient(180deg,#fff 12%,#f9e4cd 50%,#dca06a 96%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.06em 0}
+@keyframes rise{from{transform:translateY(90%) rotate(8deg);opacity:0}}
 .film .low{will-change:opacity;position:absolute;inset:auto 0 0;padding:150px 20px calc(92px + env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,rgba(16,24,36,.88) 58%)}
 .film .low b{display:block;font-size:21px;font-weight:700;line-height:1.4}
 .film .low p{margin-top:4px;font-size:16px;color:#dfe5ea}
@@ -191,7 +196,7 @@ html,body{overflow-x:clip}
 #hNight,#hFront,#glow,#view{will-change:opacity}
 #glow{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 50%,#fff3dc,#ffcf98 45%,#c07a3c);pointer-events:none}
 #view{position:absolute;inset:0;visibility:hidden;opacity:0}
-#view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+#view img{position:absolute;left:0;top:0;height:100%;width:auto;min-width:100%;max-width:none;object-fit:cover;transform-origin:0 50%;will-change:transform}
 #view::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,24,36,.66),rgba(16,24,36,.1) 52%,rgba(16,24,36,.8))}
 #view p{position:absolute;z-index:1;left:20px;right:20px}
 #view .say{top:15%;font:500 36px/1.36 var(--serif);letter-spacing:-.03em}
@@ -199,6 +204,51 @@ html,body{overflow-x:clip}
 #view .cg{bottom:calc(88px + env(safe-area-inset-bottom));font-size:14px;color:#dfe5ea}
 .state{margin:0;padding:54px 0 40px;background:var(--ink);color:#fff}
 .state b{margin:0}.state .wait{margin:20px 0 -4px}
+
+/* 열리는 장면: 사진들이 스쳐 지나가고 한 장이 커져 건물이 됨 */
+#clip{position:absolute;inset:0;overflow:hidden}
+#ribbon{position:absolute;inset:0;perspective:1000px;pointer-events:none}
+#ribbon img{position:absolute;left:50%;top:50%;object-fit:cover;border-radius:4px;opacity:0;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+#rows{position:absolute;inset:-5% -30%;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-7deg);opacity:0;pointer-events:none}
+.rw{display:flex;gap:12px;height:48%;width:max-content;will-change:transform}
+.rw img{height:100%;width:auto;aspect-ratio:3/4;max-width:none;object-fit:cover;border-radius:4px;filter:brightness(.5)}
+html:not(.js) #ribbon,html:not(.js) #rows{display:none}
+.js .film .low{transition:opacity .9s .5s}.js .film:not(.on) .low{opacity:0!important}.js .film.free .low{transition:none}
+
+/* 특징 1: 모형을 정원에서 꼭대기까지 올려다봄 */
+.rise{position:relative;height:310vh;height:calc(var(--u,1svh)*310);background:var(--ink);color:#fff}
+.rise .pin{background:var(--ink)}
+#mdl{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform}
+.rise .pin::after{content:"";position:absolute;inset:auto 0 0;height:56%;background:linear-gradient(transparent,rgba(16,24,36,.9) 62%,var(--ink))}
+.cap{position:absolute;z-index:2;left:20px;right:20px;bottom:calc(104px + env(safe-area-inset-bottom));will-change:transform,opacity}
+.cap b{display:block;font:500 37px/1.3 var(--serif);letter-spacing:-.03em}.cap span{display:block;margin-top:8px;font-size:17px;line-height:1.5;color:#dfe5ea}
+
+/* 특징 2~4: 카드가 앞 카드를 덮으며 올라옴 */
+.fc{position:sticky;top:53px;display:flex;flex-direction:column;justify-content:center;gap:20px;height:calc(100vh - 53px);height:calc(var(--u,1svh)*100 - 53px);margin-bottom:calc(var(--u,1svh)*28);padding:26px 20px calc(92px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;overflow:hidden}
+.fc:last-child{margin-bottom:0}#feat::after{content:"";display:block;height:calc(var(--u,1svh)*28);background:#174b49}.rise+.fc{margin-top:calc(var(--u,1svh)*-12)}
+.fc>*{width:100%;max-width:580px;margin-left:auto;margin-right:auto}
+.fc.dk{background:linear-gradient(160deg,#2b3b51,var(--ink) 62%);color:#fff}.fc.gd{background:linear-gradient(160deg,#f7cfa8,#e79f66)}.fc.pl{background:linear-gradient(160deg,#2b7a74,#174b49);color:#fff}
+.fc svg{flex:0 1 auto;min-height:0;height:calc(var(--u,1svh)*40);overflow:visible}
+.fc svg text,.rail text{font-family:var(--sans);font-weight:700;font-size:14.5px}
+.fc p{font-size:18px;line-height:1.6}
+.dr{fill:none;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:0}
+.js .dr{stroke-dashoffset:1}.js .in .dr{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.16,1,.3,1) .1s}
+.js .slide{transform:translateY(-44px);opacity:0}.js .in .slide{transform:none;opacity:1;transition:transform 1.1s cubic-bezier(.16,1,.3,1) .7s,opacity .5s .7s}
+.js .lift{transform:translateY(34px)}.js .in .lift{transform:none;transition:transform 1.4s cubic-bezier(.3,1.5,.4,1) .6s}
+.js .car{transform:translateX(-340px)}.js .in .car{transform:none;transition:transform 1.5s cubic-bezier(.16,1,.3,1);transition-delay:calc(.45s - var(--i)*.3s)}
+
+/* 위치: 트램이 노선을 따라 달림 */
+.rail{position:relative;height:275vh;height:calc(var(--u,1svh)*275);background:var(--ink);color:#fff}
+.rail .pin{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:60px 20px calc(84px + env(safe-area-inset-bottom));background:radial-gradient(110% 60% at 75% 25%,#2b3b51,var(--ink) 70%)}
+.rail .pin>*{width:100%;max-width:580px;margin-left:auto;margin-right:auto}
+.rail svg{flex:0 1 auto;min-height:0;height:calc(var(--u,1svh)*54);overflow:hidden}
+.rail text{fill:#c3ccd4;font-weight:500;font-size:14px}.rail .me{fill:#f4d3b1;font-weight:700;font-size:15.5px}.rail .big{fill:#fff;font-size:19px;font-weight:800}
+.key{font-size:15px;color:#d3dae0}.key span{display:block}.key span::before{content:"";display:inline-block;width:20px;margin-right:9px;vertical-align:middle;border-top:3px solid var(--dusk)}.key span+span::before{border-top-style:dashed;border-color:#8fc0ba}
+.rail .cg{font-size:14px;line-height:1.5;color:#aeb9c3}
+.ring{transform-box:fill-box;transform-origin:50% 50%;opacity:0}#rhd.on .ring{animation:ring 1.7s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:1}to{transform:scale(3);opacity:0}}
+.mq{overflow:hidden;padding:56px 0 50px}
+.mq p{width:max-content;white-space:nowrap;font:500 40px/1.45 var(--serif);letter-spacing:-.04em;will-change:transform}.mq p+p{color:var(--pool)}.mq i{margin:0 .3em;font-style:normal;opacity:.3}
 
 /* 제목이 한 줄씩 올라옴 */
 .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
@@ -247,7 +297,7 @@ html,body{overflow-x:clip}
 .bar .y{position:relative;overflow:hidden}
 @media(min-width:700px){#title{font-size:min(15.4vw,12svh)}}
 @media(prefers-reduced-motion:reduce){
-  .film{height:100svh}.tour{height:auto}.tour .pin{position:static;height:auto}.tour figure{position:relative;height:78svh;transform:none!important}.tour h2{top:40px}.tour .go-line{display:none}
+  .film{height:100svh}#ribbon,#rows{display:none}.js .film .low,.js #title i{opacity:1!important}.rise,.rail{height:auto}.rise .pin{position:relative;height:100svh}.rail .pin{position:static;height:auto}.cap:not(:last-child){display:none}.fc{position:relative;top:0;margin:0!important}.js .dr{stroke-dashoffset:0}.js .slide,.js .lift,.js .car{transform:none;opacity:1}.tour{height:auto}.tour .pin{position:static;height:auto}.tour figure{position:relative;height:78svh;transform:none!important}.tour h2{top:40px}.tour .go-line{display:none}
   #hNight,#hFront{opacity:1}#lw,#hLight{transform:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .ln>span,.js .up{transform:none;opacity:1}
@@ -301,11 +351,13 @@ html,body{overflow-x:clip}
 <body>
 <script>(function(d){d.classList.add('js');if(matchMedia('(pointer:coarse)').matches||innerWidth<700){var w=0,f=function(){if(Math.abs(innerWidth-w)>2){w=innerWidth;d.style.setProperty('--u',innerHeight/100+'px')}};f();addEventListener('resize',f)}})(document.documentElement)</script>
 <header class="film"><div class="pin">
-  <div id="cam">
+  <div id="rows" aria-hidden="true"><div class="rw"></div><div class="rw"></div></div>
+  <div id="clip"><div id="cam">
     <img id="hDay" src="img/hero_day.webp" alt="호반써밋 에디션 위례 조감도" fetchpriority="high"><img id="hNight" src="img/hero_night.webp" alt="">
     <h1 id="title" aria-label="호반써밋 에디션 위례"><span aria-hidden="true"><small><i style="--n:0">호</i><i style="--n:1">반</i><i style="--n:2">써</i><i style="--n:3">밋</i></small><i style="--n:4">에</i><i style="--n:5">디</i><i style="--n:6">션</i> <i style="--n:8">위</i><i style="--n:9">례</i></span></h1>
     <img id="hFront" src="img/hero_front.webp" alt=""><div id="lw"><img id="hLight" src="img/hero_light.webp" alt=""></div>
-  </div>
+  </div></div>
+  <div id="ribbon" aria-hidden="true"><img src="img/c_therme.webp" alt=""><img src="img/c_living.webp" alt=""><img src="img/c_garden.webp" alt=""><img src="img/c_kitchen.webp" alt=""><img src="img/c_tea.webp" alt=""><img src="img/c_model.webp" alt=""></div>
   <div class="low"><b>위례신도시, 지상 48층</b><p>전용 121㎡ 주거형 오피스텔 576실</p></div>
   <div id="glow"></div>
   <div id="view"><img src="img/m_lake.webp" alt="높은 층 거실 창가 이미지"><p class="say"><span>도시가</span><span>발아래 놓이는</span><span>높이에서</span></p><p class="cg">이미지컷. 실제 세대에서 보이는 풍경과 다릅니다.</p></div>
@@ -321,10 +373,38 @@ html,body{overflow-x:clip}
 </div></div>
 
 <nav class="tabs" aria-label="바로 가기"><ul>
-  <li><a href="#price">층별 값</a></li><li><a href="#home">집</a></li><li><a href="#opt">옵션</a></li><li><a href="#mat">마감재</a></li><li><a href="#lounge">시설</a></li><li><a href="#place">위치</a></li><li><a href="#deal">계약</a></li><li><a href="#gift">추가혜택</a></li>
+  <li><a href="#feat">특징</a></li><li><a href="#price">층별 값</a></li><li><a href="#home">집</a></li><li><a href="#opt">옵션</a></li><li><a href="#mat">마감재</a></li><li><a href="#lounge">시설</a></li><li><a href="#place">위치</a></li><li><a href="#deal">계약</a></li><li><a href="#gift">추가혜택</a></li>
 </ul></nav>
 
 <main>
+<div id="feat">
+<div class="rise"><div class="pin">
+  <img id="mdl" src="img/model.webp" alt="갤러리에서 직접 찍은 호반써밋 에디션 위례 건물 모형">
+  <p class="cap"><b>8층은 정원</b><span>그 아래 1~7층은 입주민 주차장입니다</span></p>
+  <p class="cap"><b>집은 9층부터</b><span>낮은 층도 정원 위에서 시작합니다</span></p>
+  <p class="cap"><b>위례에 없던 높이<br>지상 48층</b><span>갤러리에서 직접 찍은 건물 모형입니다. 실제와 다를 수 있습니다.</span></p>
+</div></div>
+<div class="fc dk">
+  <h2>천장은<br>2.68m까지 높게</h2>
+  <svg viewBox="0 0 320 290" aria-hidden="true"><path class="dr" pathLength="1" d="M20 268H300" stroke="#fff"/>
+    <path d="M20 84H300" stroke="#9fb0bf" stroke-dasharray="5 6"/><text x="22" y="105" fill="#c8d0d7">일반 2.4m</text>
+    <g class="lift"><path d="M20 52H300" stroke="#f0b07a" stroke-width="4"/><text x="298" y="38" text-anchor="end" fill="#f4d3b1" style="font-size:36px">2.68m</text><path d="M276 60V260M270 70l6-10 6 10M270 250l6 10 6-10" stroke="#f0b07a" fill="none" stroke-width="1.5"/></g>
+    <g fill="#fff"><circle cx="140" cy="146" r="13"/><path d="M122 166q18-8 36 0l5 46h-9l-2 56h-9l-3-46-3 46h-9l-2-56h-9z"/></g></svg>
+  <p>기본 천장은 2.53m, 가운데 우물천장은 2.68m입니다. 같은 넓이라도 더 시원하게 느껴집니다.</p>
+</div>
+<div class="fc gd">
+  <h2>거실에도 침실에도<br>발코니를 두었습니다</h2>
+  <svg viewBox="0 0 320 240" aria-hidden="true"><g stroke="#17212e"><rect class="dr" pathLength="1" x="20" y="20" width="280" height="150"/><path class="dr" pathLength="1" d="M82 90V170M142 90V170M220 90V170M20 90H142M220 90H300"/></g>
+    <g fill="#17212e"><text x="51" y="136" text-anchor="middle">침실3</text><text x="112" y="136" text-anchor="middle">침실2</text><text x="181" y="136" text-anchor="middle">거실</text><text x="260" y="136" text-anchor="middle">침실1</text><text x="160" y="60" text-anchor="middle">주방</text></g>
+    <g class="slide" fill="#17212e"><rect x="20" y="176" width="122" height="38"/><rect x="146" y="176" width="72" height="52"/><rect x="222" y="176" width="78" height="38"/><g fill="#f4d3b1"><text x="81" y="200" text-anchor="middle">발코니</text><text x="182" y="207" text-anchor="middle">발코니</text><text x="261" y="200" text-anchor="middle">발코니</text></g></g></svg>
+  <p>오피스텔에서 보기 드문 발코니입니다. 빨래를 널고, 화분을 두고, 차 한잔하기 좋습니다.</p>
+</div>
+<div class="fc pl">
+  <h2>주차는<br>한 집에 1.79대</h2>
+  <svg viewBox="0 0 320 230" aria-hidden="true"><g class="car" style="--i:0"><path transform="translate(24 92)" d="M4 56V36q0-8 8-10l10-2 12-18q3-4 8-4h38q5 0 8 4l12 18 10 2q8 2 8 10v20q0 4-4 4H8q-4 0-4-4z" fill="#f0b07a"/><circle cx="54" cy="152" r="11" fill="#17212e"/><circle cx="116" cy="152" r="11" fill="#17212e"/></g><g class="car" style="--i:1"><path transform="translate(172 92)" d="M4 56V36q0-8 8-10l10-2 12-18q3-4 8-4h38q5 0 8 4l12 18 10 2q8 2 8 10v20q0 4-4 4H8q-4 0-4-4z" fill="#8fc0ba"/><circle cx="202" cy="152" r="11" fill="#17212e"/><circle cx="264" cy="152" r="11" fill="#17212e"/></g><path class="dr" pathLength="1" d="M10 166H310" stroke="#fff"/><g class="slide"><text x="160" y="210" text-anchor="middle" fill="#fff" style="font-size:27px">모두 1,035대</text></g></svg>
+  <p>오피스텔 몫으로만 1,035대입니다. 상가와 운동시설 주차는 따로 있습니다.</p>
+</div>
+</div>
 <section id="price"><div class="wrap">
   <h2>층을 누르면<br>낼 돈이 바로 나옵니다</h2>
   <div class="seg" id="pType" role="group" aria-label="타입"><button type="button" aria-pressed="true" data-t="121A">121A</button><button type="button" aria-pressed="false" data-t="121B">121B</button></div>
@@ -371,18 +451,44 @@ html,body{overflow-x:clip}
   <div class="go-line"><i></i></div>
 </div></div>
   <div class="wrap">
-  <dl class="zones">
+  <details class="all"><summary>시설 모두 보기</summary><dl class="zones">
     <div><dt>운동하고 쉬는 곳</dt><dd>수영장, 사우나, 피트니스, GX, 필라테스, 골프 연습장, 스크린 골프, 스포츠 라운지</dd></div>
     <div><dt>배우고 모이는 곳</dt><dd>도서관, 키즈 도서관, 스터디룸(10석), 시네마 라운지, 음악 라운지, 클래스룸, 미팅룸, 프라이빗 오피스</dd></div>
     <div><dt>먹고 생활하는 곳</dt><dd>카페테리아, 프라이빗 다이닝룸, 키즈 아틀리에, 스포츠룸, 코인세탁실</dd></div>
-  </dl>
+  </dl></details>
   <p class="note">CG 이미지로 실제와 다를 수 있습니다. 수영장, 피트니스, 골프는 따로 운영되는 유료 시설이고 외부인도 이용할 수 있습니다.</p></div>
 </section>
 
-<section id="place" class="place"><div class="wrap">
-  <h2>북위례,<br>하남시 학암동 648</h2>
+<section id="place" class="place">
+<div class="rail"><div class="pin">
+  <h2>집 가까이<br>위례선 트램(예정)</h2>
+  <svg viewBox="0 0 360 400" role="img" aria-label="위례선 트램 약도. 마천역에서 북위례역을 지나 남위례역까지">
+    <ellipse cx="112" cy="207" rx="36" ry="13" fill="#2c5d55"/>
+    <path d="M40 -10 C 90 12 150 18 215 24" fill="none" stroke="#9d8acb" stroke-width="4"/>
+    <path id="rp2" d="M-10 292 C 40 300 90 310 139 318" fill="none" stroke="#8fc0ba" stroke-width="3" stroke-dasharray="7 7"/>
+    <path d="M215 24 C 240 50 275 75 258 100 S 190 160 165 195 S 146 240 144 270 S 134 340 132 420" fill="none" stroke="rgba(240,176,122,.2)" stroke-width="5"/>
+    <path id="rp1" d="M215 24 C 240 50 275 75 258 100 S 190 160 165 195 S 146 240 144 270 S 134 340 132 420" fill="none" stroke="#f0b07a" stroke-width="5" stroke-linecap="round"/>
+    <g id="rst"></g>
+    <g id="rlb"><text x="4" y="282">위례신사선</text><rect x="296" y="122" width="22" height="22" fill="#f0b07a" transform="rotate(-24 307 133)"/><text x="356" y="172" text-anchor="end" class="me">호반써밋 에디션 위례</text><rect x="200" y="210" width="10" height="10" fill="#f0b07a" transform="rotate(45 205 215)"/><text x="220" y="220">스타필드시티 위례</text></g>
+    <g id="rhd"><circle class="ring" r="11" fill="none" stroke="#f0b07a"/><circle r="11" fill="#17212e" stroke="#f0b07a" stroke-width="4"/><text class="big" x="-22" y="6" text-anchor="end">북위례역(예정)</text></g>
+    <g id="rtr"><rect x="-8" y="-15" width="16" height="30" rx="6" fill="#fff"/><rect x="-5" y="-11" width="10" height="6" rx="2" fill="#1d5f5c"/><rect x="-5" y="5" width="10" height="6" rx="2" fill="#1d5f5c"/></g>
+  </svg>
+  <p class="key"><span>위례선 트램, 개통 준비 중(시기 미정)</span><span>위례신사선, 계획 단계</span></p>
+  <p class="cg">이해를 돕는 약도입니다. 노선, 역 위치, 개통 시기는 바뀌거나 늦어질 수 있습니다.</p>
+</div></div>
+<div class="mq" aria-hidden="true"><p>위례호수공원<i>/</i>스타필드시티<i>/</i>트랜짓몰<i>/</i>위례중앙광장</p><p>위례숲초<i>/</i>위례솔초<i>/</i>위례솔중<i>/</i>위례도서관</p></div>
+<div class="wrap">
+  <h2>이미 다 갖춰진<br>위례에서</h2>
+  <ul class="near">
+    <li style="--w:6%"><span>위례성심병원(예정)</span><b>바로 옆</b></li>
+    <li style="--w:22%"><span>북위례역(예정)<small>위례선 트램, 걸어서</small></span><b>5분쯤</b></li>
+    <li style="--w:34%"><span>마천역<small>지하철 5호선</small></span><b>1km 안</b></li>
+    <li style="--w:34%"><span>위례숲초등학교<small>배정 예정</small></span><b>1km 안</b></li>
+    <li style="--w:34%"><span>스타필드시티 위례</span><b>1km 안</b></li>
+    <li style="--w:100%"><span>가든파이브</span><b>3km 안</b></li>
+  </ul>
   <div class="map"><img src="img/near.webp" loading="lazy" alt="단지 주변 지도"></div>
-  <ul class="near"><li><b>북위례역 트램(예정)</b><span>걸어서 5분쯤</span></li><li><b>마천역 5호선</b><span>1km 안쪽</span></li><li><b>위례숲초등학교</b><span>배정 예정</span></li><li><b>위례성심병원(예정)</b><span>바로 옆</span></li></ul>
+  <p class="note">하남시 학암동 648. 거리는 현장 자료의 반경 거리라 실제 걷는 거리와 다를 수 있습니다. 지도 속 예정 시설은 바뀌거나 늦어질 수 있습니다.</p>
 </div></section>
 
 <section id="deal"><div class="wrap">
@@ -740,6 +846,7 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),part=(p,a,b)=>cl((p-a)/(b-a)),io
 $$('main h2').forEach(h=>{h.innerHTML=h.innerHTML.split(/<br\s*\/?>/).map(t=>'<span class="ln"><span>'+t+'</span></span>').join('');h.classList.add('see')});
 $$('.opts,.steps,.zones,.near,.faq,.facts').forEach(g=>[...g.children].forEach((c,i)=>{c.classList.add('up','see');c.style.setProperty('--n',i%6)}));
 $$('.shot,.video,.rooms,.pricebox,#f').forEach(e=>e.classList.add('up','see'));$('.map').classList.add('see');
+const card=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');card.unobserve(e.target)}}),{threshold:.5});$$('.fc').forEach(e=>card.observe(e));
 const eye=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');eye.unobserve(e.target);if(e.target.matches('.pricebox'))light()}}),{rootMargin:'0px 0px -9% 0px'});
 $$('.see').forEach(e=>eye.observe(e));
 /* 옵션 금액을 바꿔 새로 그려진 줄은 바로 보이게 둔다(클래스가 없으므로 그대로 보임) */
@@ -756,39 +863,82 @@ function light(){if(CALM)return draw();t0=performance.now();(function f(n){on=cl
 plan();draw();tw.addEventListener('click',()=>requestAnimationFrame(draw));
 addEventListener('load',()=>{plan();draw()});
 
-/* 첫 장면과 시설 장면: 손가락을 부드럽게 따라감 */
-const film=$('.film'),cam=$('#cam'),night=$('#hNight'),front=$('#hFront'),lit=$('#hLight'),lw=$('#lw'),title=$('#title'),low=$('.film .low'),glow=$('#glow'),view=$('#view'),lake=$('#view img'),say=$$('#view .say span');
-const tour=$('.tour'),figs=$$('.tour figure'),line=$('.tour .go-line i');
-/* 자리와 크기는 미리 재 두고, 움직이는 동안에는 계산만 한다 */
-let a=-1,b=-1,run=false,last=0,G={};
+/* 스크롤로 움직이는 장면들. 자리와 크기는 미리 재 두고, 움직이는 동안에는 계산만 한다 */
+const film=$('.film'),cam=$('#cam'),clip=$('#clip'),day=$('#hDay'),night=$('#hNight'),front=$('#hFront'),lit=$('#hLight'),lw=$('#lw'),title=$('#title'),low=$('.film .low'),glow=$('#glow'),view=$('#view'),lake=$('#view img'),say=$$('#view .say span');
+const tour=$('.tour'),figs=$$('.tour figure'),line=$('.tour .go-line i'),mix=(a,b,t)=>a+(b-a)*t;
+let run=false,last=0,G={},M={};
+const S=[[film,hero],[$('.rise'),rise],[tour,walk],[$('.rail'),rail]].map(([el,fn])=>({el,fn,c:-1}));
 function size(){const y=scrollY,bx=e=>{const r=e.getBoundingClientRect();return {t:r.top+y,n:r.height}},pin=film.firstElementChild;
-  const F=bx(film),T=bx(tour),S=bx($('#shot'));G={w:pin.offsetWidth,h:pin.offsetHeight,f:F.t,fn:F.n-pin.offsetHeight,t:T.t,tn:T.n-pin.offsetHeight,s:S.t,v:innerHeight}}
+  G={w:pin.offsetWidth,h:pin.offsetHeight,s:bx($('#shot')).t,v:innerHeight,q:bx($('.mq')),pan:Math.max(0,lake.offsetWidth-pin.offsetWidth),mw:$$('.mq p').map(e=>Math.max(0,e.offsetWidth-pin.offsetWidth))};
+  S.forEach(o=>{const b=bx(o.el);o.t=b.t;o.n=b.n-G.h;o.k=null});
+  const k=Math.max(G.w/1500,G.h/2664);M={w:1500*k,h:2664*k};mdl.style.width=M.w+'px';mdl.style.height=M.h+'px'}
+
+/* 열리는 장면(시간으로 흐름): 사진 → 건물 → 저녁 → 창문 불 → 이름 */
+const cards=$$('#ribbon img'),rows=$$('.rw'),END=4.6;
+const slot=(d,cw,e)=>'translate3d('+d*cw*.86*(1+e*1.6)+'px,'+Math.sin(d*.9)*26+'px,'+(-Math.min(4,Math.abs(d))*150+e*260)+'px) rotateY('+cl(-d*30,-78,78)+'deg)';
+function open(t){
+  const W=G.w,H=G.h,cw=Math.min(W*.62,350),ch=cw*1.38,o=mix(-3.4,3,out(part(t,0,2.2))),e=io(part(t,1.95,2.9)),d=3-o;
+  cards.forEach((c,i)=>{const q=(i<3?i:i+1)-o;c.style.width=cw+'px';c.style.height=ch+'px';c.style.margin=-ch/2+'px 0 0 '+-cw/2+'px';c.style.transform=slot(q,cw,e);c.style.zIndex=20-Math.round(Math.abs(q)*2);c.style.opacity=cl(1.15-Math.abs(q)*.24)*(1-part(e,.1,.7))*part(t,0,.25)});
+  const q=out(part(t,0,2.9));$('#rows').style.opacity=part(t,.1,.7)*(1-part(e,.15,.7));rows.forEach((r,i)=>r.style.transform='translate3d('+(i?mix(-38,-4,q):mix(0,-34,q))+'%,'+(i?1:-1)*e*70+'%,0)');
+  clip.style.clipPath=e>=1?'none':'inset('+(H-ch)/2*(1-e)+'px '+(W-cw)/2*(1-e)+'px round '+4*(1-e)+'px)';
+  clip.style.opacity=part(t,.1,.4);clip.style.transform=d>.002?'perspective(1000px) '+slot(d,cw,0):'none';
+  const n=io(part(t,2.5,3.7)),L=100-100*out(part(t,3,4.5))*.75;night.style.opacity=front.style.opacity=n;lw.style.transform='translateY('+L+'%)';lit.style.transform='translateY('+-L+'%)';
+  if(t>3)film.classList.add('on')}
+function opened(){open(END);$('#ribbon').remove();$('#rows').remove();clip.style.cssText='';setTimeout(()=>film.classList.add('free'),1600)}
+async function intro(){
+  if(CALM||scrollY>60||(history.state&&history.state.y>60))return opened();
+  rows.forEach((r,i)=>{const o=i?[2,0,5,4]:[1,2,4,0];r.innerHTML=[...o,...o].map(k=>'<img src="'+cards[k].getAttribute('src')+'" alt="">').join('')});
+  clip.style.opacity=0;
+  await Promise.race([Promise.all([day,night,front,lit,...cards].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,3500))]);
+  let t=0,p=performance.now();(function f(n){t+=Math.min(.05,Math.max(0,n-p)/1000)*(scrollY>G.h*.06?6:1);p=n;if(t>=END)return opened();open(t);requestAnimationFrame(f)})(p)}
+
 function hero(p){
-  const w=G.w,h=G.h,s=Math.max(w/1440,h/1974),x=(w-1440*s)/2+749*s,y=h-1974*s+1212*s;
-  const d=part(p,.02,.24),z=io(part(p,.42,.68)),k=1+z*9+part(p,0,.42)*.06;
-  night.style.opacity=d;front.style.opacity=part(p,0,.06);
-  const L=100-100*out(part(p,.2,.44))*.75;lw.style.transform='translateY('+L+'%)';lit.style.transform='translateY('+-L+'%)';
-  title.style.transform='translateY('+(-part(p,0,.42)*9)+'vh)';title.style.opacity=1-part(p,.42,.5);
-  low.style.opacity=1-part(p,.3,.42);
-  cam.style.transformOrigin=x+'px '+y+'px';cam.style.transform='translate('+(w/2-x)*z+'px,'+(h/2-y)*z+'px) scale('+k+')';
-  const g=part(p,.58,.67),q=part(p,.67,.76);glow.style.opacity=g*(1-q);
-  view.style.visibility=p>.64?'visible':'hidden';view.style.opacity=part(p,.65,.69);
-  lake.style.transform='scale('+(1.28-.2*out(part(p,.66,1)))+')';
-  say.forEach((e,i)=>{const t=out(part(p,.71+i*.035,.83+i*.035));e.style.opacity=t;e.style.transform='translateY('+(1-t)*46+'px)'});
+  const w=G.w,h=G.h,s=Math.max(w/1440,h/1974),x=(w-1440*s)/2+749*s,y=h-1974*s+1212*s,z=io(part(p,.03,.42)),k=1+z*9;
+  title.style.transform='translateY('+-part(p,0,.2)*9+'vh)';title.style.opacity=1-part(p,.06,.2);low.style.opacity=1-part(p,.02,.14);
+  cam.style.transformOrigin=x+'px '+y+'px';cam.style.transform=z?'translate('+(w/2-x)*z+'px,'+(h/2-y)*z+'px) scale('+k+')':'none';
+  const g=part(p,.29,.4),q=part(p,.4,.5);glow.style.opacity=g*(1-q);
+  view.style.visibility=p>.36?'visible':'hidden';view.style.opacity=part(p,.37,.42);
+  const v=part(p,.38,1);lake.style.transform='translate3d('+-G.pan*mix(.02,.62,io(v))+'px,0,0) scale('+mix(1.18,1.02,out(v))+')';
+  say.forEach((e,i)=>{const t=out(part(p,.46+i*.07,.6+i*.07));e.style.opacity=t;e.style.transform='translateY('+(1-t)*46+'px)'});
 }
+
+/* 모형: [사진 속 가로, 세로, 화면 속 세로, 배율] 정원 → 꼭대기 → 전체 */
+const mdl=$('#mdl'),caps=$$('.cap'),K=[[.5,.585,.4,2.5],[.69,.16,.36,2.1],[.56,.42,.42,1]];
+function rise(p){
+  const u=io(part(p,.1,.46)),v=io(part(p,.56,.84)),A=v?K[1]:K[0],B=v?K[2]:K[1],t=v||u,[fx,fy,ty,s]=A.map((a,i)=>mix(a,B[i],t));
+  const X=cl(G.w/2-fx*M.w*s,G.w-M.w*s,0),Y=cl(G.h*ty-fy*M.h*s,G.h-M.h*s,0);mdl.style.transform='translate3d('+X+'px,'+Y+'px,0) scale('+s+')';
+  const a=[1-part(p,.14,.24),part(p,.3,.4)*(1-part(p,.56,.64)),part(p,.72,.84)];
+  caps.forEach((c,i)=>{c.style.opacity=a[i];c.style.transform='translateY('+(1-a[i])*30+'px)'})}
+
+/* 트램 */
+const rp=$('#rp1'),RL=rp.getTotalLength(),HD=[258,100],PT=[...Array(301)].map((_,i)=>{const q=rp.getPointAtLength(RL*i/300);return [q.x,q.y]});
+const at=k=>{const v=cl(k)*300,i=Math.min(299,Math.floor(v));return [0,1].map(j=>mix(PT[i][j],PT[i+1][j],v-i))};
+let home=0;PT.forEach((q,i)=>{if(Math.hypot(q[0]-HD[0],q[1]-HD[1])<Math.hypot(PT[home][0]-HD[0],PT[home][1]-HD[1]))home=i});home/=300;
+rp.style.strokeDasharray=RL;
+const st=[['마천역 (5호선)',.012,16,0],['위례호수공원',.483,-16,-2,'end'],['트랜짓몰',.638,16,4],['위례중앙광장',.777,16,6],['남위례역 (8호선)',.923,16,4]].map(([n,f,x,y,an])=>{const q=at(f),g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.innerHTML='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="4.5" fill="#17212e" stroke="#f0b07a" stroke-width="2"/><text x="'+(q[0]+x)+'" y="'+(q[1]+y)+'" text-anchor="'+(an||'start')+'">'+n+'</text>';$('#rst').append(g);return [g,f]});
+const tr=$('#rtr'),hd=$('#rhd');
+function rail(p){
+  const k=p<.4?mix(0,home,out(part(p,0,.26))):mix(home,.97,io(part(p,.4,.68))),h=1-Math.pow(1-part(p,.2,.33),4),q=at(k),a=at(k-.012),b=at(k+.012);
+  rp.style.strokeDashoffset=RL*(1-k);tr.setAttribute('transform','translate('+q[0]+' '+q[1]+') rotate('+(Math.atan2(b[1]-a[1],b[0]-a[0])*57.296-90)+')');
+  st.forEach(([g,f])=>g.style.opacity=part(k,f-.03,f+.02));
+  hd.setAttribute('transform','translate('+HD[0]+' '+(HD[1]-(1-h)*46)+')');hd.style.opacity=h;hd.classList.toggle('on',h>.9);
+  $('#rp2').style.opacity=part(p,.56,.68);$('#rlb').style.opacity=part(p,.3,.42)}
+const mq=$$('.mq p');
 function walk(p){const n=figs.length,v=p*(n-.35);
   figs.forEach((f,i)=>{const t=i?io(cl((v-i+.5)/.5)):1;f.style.transform='translateY('+(1-t)*100+'%)';f.firstElementChild.style.transform='translateY('+(t-1)*100+'%) scale('+(1.22-.2*cl((v-i+.6)/1.6))+')';
     const c=f.querySelector('figcaption');c.style.opacity=i?part(t,.55,1):1;c.style.transform='translateY('+(i?(1-t)*40:0)+'px)'});
   line.style.transform='scaleX('+p+')'}
 const iso=$('#hIso');
-function tick(now){const y=scrollY,pa=cl((y-G.f)/G.fn),pb=cl((y-G.t)/G.tn),k=1-Math.exp(-Math.min(50,now-last||16)/45);last=now;
-  if(a<0){a=pa;b=pb}else{a+=(pa-a)*k;b+=(pb-b)*k}
-  if(Math.abs(pa-a)<.0005)a=pa;if(Math.abs(pb-b)<.0005)b=pb;
-  if(y<G.f+G.fn+G.h*1.5)hero(a);if(y>G.t-G.h*1.5&&y<G.t+G.tn+G.h*1.5)walk(b);
+function tick(now){const y=scrollY,e=1-Math.exp(-Math.min(50,now-last||16)/45);last=now;run=false;
+  for(const o of S){const p=cl((y-o.t)/o.n);if(o.c<0)o.c=p;else{o.c+=(p-o.c)*e;if(Math.abs(p-o.c)<.0005)o.c=p}
+    if(o.c!==p)run=true;if(o.c!==o.k&&y>o.t-G.h*1.5&&y<o.t+o.n+G.h*1.5){o.k=o.c;o.fn(o.c)}}
   const s=G.s-y;if(s>-G.h&&s<G.v*1.2){const t=out(cl((G.v-s)/(G.v*.75)));iso.style.rotate='x '+(1-t)*48+'deg';iso.style.scale=.82+.18*t}
-  run=a!==pa||b!==pb;if(run)requestAnimationFrame(tick)}
+  const m=(G.v-(G.q.t-y))/(G.v+G.q.n);if(m>-.1&&m<1.1)mq.forEach((e,i)=>e.style.transform='translate3d('+-G.mw[i]*(i?1-m:m)+'px,0,0)');
+  if(run)requestAnimationFrame(tick)}
 const go=()=>{if(!run){run=true;last=performance.now();requestAnimationFrame(tick)}};
-if(!CALM){size();hero(0);walk(0);addEventListener('scroll',go,{passive:true});addEventListener('load',()=>{size();go()});new ResizeObserver(()=>{size();go()}).observe(document.body);go()}
+size();if(CALM){hero(0);rise(1);rail(1);opened()}
+else{S.forEach(o=>o.fn(0));addEventListener('scroll',go,{passive:true});addEventListener('load',()=>{size();go()});lake.addEventListener('load',()=>{size();go()});new ResizeObserver(()=>{size();go()}).observe(document.body);go();intro()}
 
 })();
 
