@@ -332,11 +332,13 @@ const mkTex = (a, b) => { const c = document.createElement('canvas'); c.width = 
 
 // ---------- 단지 ----------
 const solid = glow({ map: tex }), ghost = glow({ map: tex, transparent: true, opacity: .2, depthWrite: false }); GLOW.push(solid, ghost); const TOP = { 1: '#9fc6ea', 2: '#a3d3d6', 3: '#b7bdea' }, LOW = K('#fbf4e6');
+// 옥탑 루버(가로 줄무늬) 무늬
+const louver = (() => { const c = document.createElement('canvas'); c.width = 8; c.height = 32; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 8, 32); g.fillStyle = 'rgba(70,90,105,.55)'; g.fillRect(0, 22, 8, 7); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; return lam({ map: t }); })();
 const dongs = {}, obs = [], addO = (p, b, t, id) => { const X = p.map(q => q[0]), Y = p.map(q => q[1]); obs.push({ p, b, t, id, x0: Math.min(...X), x1: Math.max(...X), y0: Math.min(...Y), y1: Math.max(...Y) }); };
 for (const o of around.buildings) if (Math.hypot(...o.p[0]) < 1300) addO(o.p, 0, o.h + dr(o.p[0]), 'n');
 for (const o of site.low) addO(o.p, 0, o.h, 'l');
 for (const u of site.units) { u.P = ccw(u.p); u.c = cen(u.p); u.id = u.d + '-' + u.n + '-' + u.t; (dongs[u.d] ??= { no: u.d, units: [], cores: [] }).units.push(u); addO(u.p, lv(u.lo), roofOf(u), u.id); }
-for (const c of site.cores) { dongs[c.d].cores.push(c); addO(c.p, 0, roofOf(c) + 3, c.d + '-core'); }
+for (const c of site.cores) { dongs[c.d].cores.push(c); addO(c.p, 0, roofOf(c) + 13, c.d + '-core'); } // 옥상층(옥탑 2단) 높이까지
 // 단지내 상가: 금색, 누르면 등록 창
 const shops = (site.future?.songwon ? [site.future.songwon] : []).map(o => { const b = new B(), p = ccw(o.p), z = dr(cen(p)); b.wall(p, z - 3, z, K('#e8c35a')); b.wall(p, z, z + o.h, K('#f0c75e'), 1, 7); b.cap(p, z + o.h, K('#efd27e')); for (const q of o.roof || []) { const r = ccw(q); b.wall(r, z + o.h, z + o.h + 3.2, K('#f3dc95')); b.cap(r, z + o.h + 3.2, K('#f8e6ad')); } const m = b.mesh(lam({ map: tex })), s = { no: o.no, name: o.name, link: o.link, h: z + o.h, c: cen(o.p), mesh: m }; m.userData.shop = s; S.add(m); addO(o.p, z, z + o.h, 'l'); return s; }); // 송원프라자: 노란 건물, 누르면 송원프라자 홈페이지
 // ---------- 잠실 롯데월드타워 555m(서북서 약 5.5km): 멀어도 창밖에 보이게 안개를 덜 먹게 함 (12-20 밤 팀장님) ----------
@@ -399,8 +401,14 @@ for (const d of Object.values(dongs)) {
     for (const y of [lv(u.lo), roofOf(u)]) for (let i = 0; i < u.P.length; i++) { const a = u.P[i], q = u.P[(i + 1) % u.P.length]; edge.push(a[0], y, -a[1], q[0], y, -q[1]); }
     for (const a of u.P) edge.push(a[0], lv(u.lo), -a[1], a[0], roofOf(u), -a[1]);
   }
-  for (const c of d.cores) { const p = ccw(c.p), h = roofOf(c) + 3; b.wall(p, 0, h, K('#e4e6e6')); b.cap(p, h, K('#eef0f0')); }
+  for (const c of d.cores) { const p = ccw(c.p), h = roofOf(c) + 1; b.wall(p, 0, h, K('#e4e6e6')); b.cap(p, h, K('#eef0f0')); }
   const m = b.mesh(solid); m.userData.d = d; d.mesh = m; S.add(m); meshes.push(m);
+  // 옥상층(12-20 밤 팀장님, 투시도 기준): 꼭대기 둘레 흰 왕관 테두리 + 코어 위 흰 루버 옥탑 2단
+  { const r = new B(), W1 = K('#f3f5f6'), W2 = K('#e9edef');
+    for (const u of d.units) { if (roofOf(u) < d.top - .5) continue; const P = u.P; r.wall(P, roofOf(u), roofOf(u) + 2.8, W1); r.cap(P.map(q => [u.c[0] + (q[0] - u.c[0]) * .97, u.c[1] + (q[1] - u.c[1]) * .97]), roofOf(u) + .25, K('#dfe3e4')); }
+    for (const c of d.cores) { const h0 = roofOf(c) + 1, sc = (k, cc = cen(c.p)) => ccw(c.p.map(q => [cc[0] + (q[0] - cc[0]) * k, cc[1] + (q[1] - cc[1]) * k])); const p1 = sc(1.08), p2 = sc(.72);
+      r.wall(p1, h0 - 1, h0 + 7.5, W1, 1, 9); r.cap(p1, h0 + 7.5, W2); r.wall(p2, h0 + 7.5, h0 + 12, W1, 1, 5); r.cap(p2, h0 + 12, W2); }
+    const rm = r.mesh(louver); rm.userData.d = d; rm.userData.mat = louver; S.add(rm); meshes.push(rm); }
 }
 const MID = [0, 1].map(i => { const v = Object.values(dongs).map(d => d.c[i]); return (Math.min(...v) + Math.max(...v)) / 2; });
 const eg = new T.BufferGeometry(); eg.setAttribute('position', new T.Float32BufferAttribute(edge, 3)); const lines = new T.LineSegments(eg, new T.LineBasicMaterial({ color: '#6f8797', transparent: true, opacity: .38 })); S.add(lines);
@@ -777,7 +785,7 @@ function place() { cam.clearViewOffset(); cam.fov = cam.aspect < 1 ? 78 : 62; ca
 function look() { const w = win(), a = Math.atan2(w.n[0], w.n[1]) + st.yaw, p = st.pitch; cam.lookAt(cam.position.x + Math.sin(a) * Math.cos(p), cam.position.y + Math.sin(p), cam.position.z - Math.cos(a) * Math.cos(p)); roomRect(); need(); }
 const push = () => { try { history.pushState({ b: 1 }, ''); } catch (e) { } };
 function hash() { const h = st.mode === 'all' ? '' : `#${st.d.no}-${st.u.n}-${st.f}${st.mode === 'view' ? '-' + st.room : ''}`; try { history.replaceState(history.state, '', location.pathname + location.search + h); } catch (e) { } }
-function ghostify() { for (const m of meshes) { const on = st.mode !== 'd' || m.userData.d === st.d; m.material = on ? solid : ghost; m.renderOrder = on ? 0 : 8; } lines.material.opacity = st.mode === 'd' ? .14 : .38; }
+function ghostify() { for (const m of meshes) { const on = st.mode !== 'd' || m.userData.d === st.d; m.material = on ? (m.userData.mat || solid) : ghost; m.renderOrder = on ? 0 : 8; } lines.material.opacity = st.mode === 'd' ? .14 : .38; }
 function openDong(d, u, f, quiet) { if (st.mode === 'all' && !quiet) push(); st.mode = 'd'; st.d = d; u ??= [...d.units].filter(x => x.f && !x.pen).sort((a, b) => a.n - b.n)[0] || d.units[0]; st.u = u; st.f = Math.max(u.lo, Math.min(u.top, f ?? Math.round((u.lo + u.top) / 2))); st.room = 0; ghostify(); mark(); ui(); dongCam(); light(); hash(); }
 function pick(u, f) { const turn = u !== st.u && u.f; st.u = u; st.f = Math.max(u.lo, Math.min(u.top, f)); if (u.skip?.includes(st.f)) st.f++; st.room = 0; mark(); ui(); hash(); if (turn) dongCam(); }
 let keep = null;
@@ -829,7 +837,7 @@ $('sF').onsubmit = async e => {
 };
 
 // ---------- 이름표 ----------
-const tags = {}; for (const d of Object.values(dongs)) { const el = document.createElement('button'); el.className = 'tag'; el.textContent = d.no; el.setAttribute('aria-label', d.no + '동'); el.onclick = () => openDong(d); $('tags').append(el); tags[d.no] = { el, v: new T.Vector3(d.c[0], d.top + 9, -d.c[1]), d }; }
+const tags = {}; for (const d of Object.values(dongs)) { const el = document.createElement('button'); el.className = 'tag'; el.textContent = d.no; el.setAttribute('aria-label', d.no + '동'); el.onclick = () => openDong(d); $('tags').append(el); tags[d.no] = { el, v: new T.Vector3(d.c[0], d.top + 20, -d.c[1]), d }; }
 for (const s of shops) { const el = document.createElement('button'); el.className = 'tag shop'; el.innerHTML = s.name ? `${s.name} <b>분양중</b>` : '상가 ' + s.no; el.setAttribute('aria-label', s.name ? s.name + ' 분양중, 누르면 홈페이지로' : '단지내 상가 ' + s.no); el.onclick = () => openShop(s); $('tags').append(el); tags[s.no] = { el, v: new T.Vector3(s.c[0], s.h + 9, -s.c[1]), shop: s }; }
 for (const [i, l] of (site.future?.labels || []).entries()) { const el = document.createElement('div'); el.className = 'tag fut'; el.innerHTML = `${l.name}<small>${l.sub}</small>`; $('tags').append(el); tags['f' + i] = { el, v: new T.Vector3(l.c[0], l.h + 10, -l.c[1]), fut: 1 }; }
 for (const q of RISE) { const el = document.createElement('button'); el.className = 'tag rise' + (q.to ? ' up' : ''); q.el = el; el.innerHTML = riseHTML(q); el.setAttribute('aria-label', q.to ? q.name + ' 건물 내리기' : q.name + ' 부지, 누르면 건물이 올라옵니다'); el.onclick = () => riseT(q); $('tags').append(el); tags['r' + q.k] = { el, v: q.tv, fut: 1, rise: q }; }
