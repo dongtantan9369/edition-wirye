@@ -259,7 +259,9 @@ body.touring #wm{bottom:calc(28px + env(safe-area-inset-bottom))!important}
 <script type="module">import * as T from 'three'; import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const { site, around } = window.B124, PL = window.PLANS, SC = globalThis.SunCalc3D, RAD = Math.PI / 180, $ = i => document.getElementById(i), pad = n => String(n).padStart(2, '0');
 const mob = () => innerWidth < 768, low = Math.min(innerWidth, innerHeight) < 700;
-const LV = site.lv, lv = f => f < LV.first ? LV.base * Math.max(0, f - 1) / (LV.first - 1) : LV.base + (f - LV.first) * LV.fh, flOf = y => Math.floor((y - .01 - LV.base) / LV.fh) + LV.first, roofOf = u => u.under ? lv(u.top + 1) - .05 : lv((u.rt || u.top) + 1) + 1.2; // 에디션: 기단 23.5m + 8층 정원 7.5m, 9층부터 3.1m (추정)
+// 12-21 팀장님: 루프탑까지 182m는 옥상만 키우지 말고 건물 전체를 고르게 → 기단 위 높이·층고를 같은 비율로 늘림(가장 높은 동 지붕 = 182 - 루프탑 13m)
+const RT_TOP = 182, RT_H = 13, HK = (() => { const L = site.lv, mt = Math.max(...site.cores.map(c => c.top)); return (RT_TOP - RT_H - 1.2) / (L.base + (mt + 1 - L.first) * L.fh); })();
+const LV = { ...site.lv, base: site.lv.base * HK, fh: site.lv.fh * HK }, lv = f => f < LV.first ? LV.base * Math.max(0, f - 1) / (LV.first - 1) : LV.base + (f - LV.first) * LV.fh, flOf = y => Math.floor((y - .01 - LV.base) / LV.fh) + LV.first, roofOf = u => u.under ? lv(u.top + 1) - .05 : lv((u.rt || u.top) + 1) + 1.2; // 에디션: 기단 23.5m + 8층 정원 7.5m, 9층부터 3.1m (추정)
 const DIRS = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'], dirName = d => DIRS[Math.round(((Math.atan2(d[0], d[1]) / RAD + 360) % 360) / 45) % 8];
 const inn = (x, y, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[i], b = p[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
 const st = { mode: 'all', d: null, u: null, f: 2, room: 0, yaw: 0, pitch: 0, sun: false, s: 'w', min: 660, playing: false };
@@ -281,7 +283,7 @@ class B {
   wall(P, y0, y1, c, win = 0, rows = 1) {
     for (let i = 0; i < P.length; i++) {
       const a = P[i], b = P[(i + 1) % P.length], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy); if (L < .02) continue;
-      const nx = dy / L, nz = dx / L, n = Math.max(1, Math.round(L / 3.2)), q = [[a[0], y0, -a[1], 0, 0], [b[0], y0, -b[1], n, 0], [b[0], y1, -b[1], n, rows], [a[0], y1, -a[1], 0, rows]], w = win && L > 2;
+      const nx = dy / L, nz = dx / L, n = Math.max(1, Math.round(L / 3.2)), q = [[a[0], y0, -a[1], 0, 0], [b[0], y0, -b[1], n, 0], [b[0], y1, -b[1], n, rows], [a[0], y1, -a[1], 0, rows]], w = win && L > .6;
       for (const k of [0, 1, 2, 0, 2, 3]) { const z = q[k]; this.p.push(z[0], z[1], z[2]); this.n.push(nx, 0, nz); this.c.push(c.r, c.g, c.b); this.t.push(w ? z[3] : .02, w ? z[4] : .9); }
     }
   }
@@ -340,7 +342,7 @@ for (const o of around.buildings) if (Math.hypot(...o.p[0]) < 1300) addO(o.p, 0,
 for (const o of site.low) addO(o.p, 0, o.h, 'l');
 for (const u of site.units) { u.P = ccw(u.p); u.c = cen(u.p); u.id = u.d + '-' + u.n + '-' + u.t; (dongs[u.d] ??= { no: u.d, units: [], cores: [] }).units.push(u); addO(u.p, lv(u.lo), roofOf(u), u.id); }
 // 루프탑: 102·103동(47층) 루프탑 꼭대기 182m(팀장님 12-21), 101·104동도 같은 높이만큼 위로 → RTA = 182 - 가장 높은 지붕
-const RT_TOP = 182, RTA = RT_TOP - Math.max(...site.cores.map(roofOf)), rtOf = d => d.top + RTA;
+const RTA = RT_TOP - Math.max(...site.cores.map(roofOf)), rtOf = d => d.top + RTA;
 for (const c of site.cores) { dongs[c.d].cores.push(c); addO(c.p, 0, roofOf(c) + RTA, c.d + '-core'); }
 for (const d of Object.values(dongs)) { const tp = Math.max(...d.units.map(roofOf)); for (const u of d.units) if (roofOf(u) >= tp - .5) addO(u.p, roofOf(u), tp + RTA - 6, u.id); } // 둘레 왕관도 그림자 계산에
 // 단지내 상가: 금색, 누르면 등록 창
@@ -397,15 +399,16 @@ function riseStep(now) { let a = 0; for (const q of RISE) { if (q.s === q.to) co
 const edge = [], meshes = [];
 for (const d of Object.values(dongs)) {
   const b = new B(), tp = K(TOP[d.no[0]]), tint = .94 + ((+d.no * 7) % 5) * .015; d.top = Math.max(...d.units.map(roofOf));
+  const col = f => LOW.clone().lerp(tp, Math.pow(Math.min(1, f / 35), .85)).multiplyScalar(tint);
   const all = d.units.flatMap(u => u.p), X = all.map(p => p[0]), Y = all.map(p => p[1]); d.c = [(Math.min(...X) + Math.max(...X)) / 2, (Math.min(...Y) + Math.max(...Y)) / 2]; d.r = Math.max(...all.map(p => Math.hypot(p[0] - d.c[0], p[1] - d.c[1])));
   for (const u of d.units) {
-    const col = f => LOW.clone().lerp(tp, Math.pow(Math.min(1, f / 35), .85)).multiplyScalar(tint), sm = u.P.map(p => [u.c[0] + (p[0] - u.c[0]) * .82, u.c[1] + (p[1] - u.c[1]) * .82]);
-    b.wall(ccw(sm), 0, lv(u.lo), K('#cbc6ba')); for (let f = u.lo; f <= (u.rt || u.top); f++) b.wall(u.P, lv(f), lv(f + 1), col(f), 1);
+    const sm = u.P.map(p => [u.c[0] + (p[0] - u.c[0]) * .82, u.c[1] + (p[1] - u.c[1]) * .82]);
+    if (u.lo <= LV.first) b.wall(ccw(sm), 0, lv(u.lo), K('#cbc6ba')); /* 12-21: 펜트 아래 땅~44층 기둥벽이 틈으로 갈색 줄로 보이던 것 없앰 */ for (let f = u.lo; f <= (u.rt || u.top); f++) b.wall(u.P, lv(f), lv(f + 1), col(f), 1);
     b.wall(u.P, lv((u.rt || u.top) + 1), roofOf(u), col(u.top)); b.cap(u.P, roofOf(u), col(u.top).lerp(K('#fff'), .45)); b.under(u.P, lv(u.lo), K('#d8d4ca'));
     for (const y of [lv(u.lo), roofOf(u)]) for (let i = 0; i < u.P.length; i++) { const a = u.P[i], q = u.P[(i + 1) % u.P.length]; edge.push(a[0], y, -a[1], q[0], y, -q[1]); }
     for (const a of u.P) edge.push(a[0], lv(u.lo), -a[1], a[0], roofOf(u), -a[1]);
   }
-  for (const c of d.cores) { const p = ccw(c.p), h = roofOf(c) + 1; b.wall(p, 0, h, K('#e4e6e6')); b.cap(p, h, K('#eef0f0')); }
+  for (const c of d.cores) { const p = ccw(c.p), h = roofOf(c) + 1; b.wall(p, 0, lv(c.lo), K('#cbc6ba')); for (let f = c.lo; f <= c.top; f++) b.wall(p, lv(f), lv(f + 1), col(f), 1); b.wall(p, lv(c.top + 1), h, col(c.top)); b.cap(p, h, K('#eef0f0')); } // 코어 옆면도 창 있는 외벽으로(12-21, 측면 갈색 띠 없앰)
   const m = b.mesh(solid); m.userData.d = d; d.mesh = m; S.add(m); meshes.push(m);
   // 옥상층(12-20 밤 팀장님, 투시도 기준): 꼭대기 둘레 흰 왕관 테두리 + 코어 위 흰 루버 옥탑 2단
   { const r = new B(), W1 = K('#f3f5f6'), W2 = K('#e9edef');
@@ -766,6 +769,7 @@ function roomBuild() {
   for (let i = 0; i < np; i++) { const x0 = -W / 2 + fw + pw * i, z = fz + (i % 2 ? .035 : -.035), ih = hh - 2 * fw;
     for (const [a, b, x, y] of [[sw, ih, x0 + sw / 2, (s0 + s1) / 2], [sw, ih, x0 + pw - sw / 2, (s0 + s1) / 2], [pw, sw, x0 + pw / 2, s0 + fw + sw / 2], [pw, sw, x0 + pw / 2, s1 - fw - sw / 2]]) RMF.push(add(bx(a, b, .04), RMM.frame, q => q.translate(x, y, z)));
     const gm = new T.Mesh(pl(pw - 2 * sw, ih - 2 * sw), RMM.glass); gm.position.set(x0 + pw / 2, (s0 + s1) / 2, z); gm.renderOrder = 10; g.add(gm); RMF.push(gm); RMS.panes.push([x0 + sw, x0 + pw - sw, s0 + fw + sw, s1 - fw - sw]); }
+  for (let i = 1; i < np; i++) RMF.push(add(bx(sw * 1.3, hh - 2 * fw, .11), RMM.frame, q => q.translate(-W / 2 + fw + pw * i, (s0 + s1) / 2, fz))); // 창짝 맞닿는 곳 틈(하늘 세로줄) 막기(12-21)
   frameFade();
   // 커튼(창 양옆에 걷어 둔 얇은 커튼)
   for (const sx of [-1, 1]) { const cw = .5; add(pl(cw, H - .08, 1, 1), RMM.cur, q => q.translate(sx * (W / 2 + .06 + cw / 2), (H - .08) / 2, TW + .14)).material.map.repeat.set(1.2, 1); }
@@ -795,7 +799,7 @@ function place() { cam.clearViewOffset(); cam.fov = cam.aspect < 1 ? 78 : 62; ca
 function look() { const w = win(), a = Math.atan2(w.n[0], w.n[1]) + st.yaw, p = st.pitch; cam.lookAt(cam.position.x + Math.sin(a) * Math.cos(p), cam.position.y + Math.sin(p), cam.position.z - Math.cos(a) * Math.cos(p)); roomRect(); need(); }
 const push = () => { try { history.pushState({ b: 1 }, ''); } catch (e) { } };
 function hash() { const h = st.mode === 'all' ? '' : `#${st.d.no}-${st.u.n}-${st.f}${st.mode === 'view' ? '-' + st.room : ''}`; try { history.replaceState(history.state, '', location.pathname + location.search + h); } catch (e) { } }
-function ghostify() { for (const m of meshes) { const on = st.mode !== 'd' || m.userData.d === st.d; m.material = on ? (m.userData.mat || solid) : ghost; m.renderOrder = on ? 0 : 8; } lines.material.opacity = st.mode === 'd' ? .14 : .38; }
+function ghostify() { for (const m of meshes) { const on = st.mode !== 'd' || m.userData.d === st.d; m.material = on ? (m.userData.mat || solid) : ghost; m.renderOrder = on ? 0 : 8; } lines.material.opacity = st.mode === 'd' ? .14 : .38; lines.visible = st.mode !== 'view'; /* 창밖 보기에선 우리 동 모서리 선이 창 앞에 세로줄로 보여서 숨김(12-21) */ }
 function openDong(d, u, f, quiet) { if (st.mode === 'all' && !quiet) push(); st.mode = 'd'; st.d = d; u ??= [...d.units].filter(x => x.f && !x.pen).sort((a, b) => a.n - b.n)[0] || d.units[0]; st.u = u; st.f = Math.max(u.lo, Math.min(u.top, f ?? Math.round((u.lo + u.top) / 2))); st.room = 0; ghostify(); mark(); ui(); dongCam(); light(); hash(); }
 function pick(u, f) { const turn = u !== st.u && u.f; st.u = u; st.f = Math.max(u.lo, Math.min(u.top, f)); if (u.skip?.includes(st.f)) st.f++; st.room = 0; mark(); ui(); hash(); if (turn) dongCam(); }
 let keep = null;
