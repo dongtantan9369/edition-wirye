@@ -590,7 +590,7 @@ html:not(.js) #ribbon,html:not(.js) #rows{display:none}
 <section id="reg" class="reg"><div class="wrap">
   <div class="hd">
   <h2>견본주택<br>방문 예약</h2>
-  <p class="lead">오실 날짜와 시간을 골라 주세요. 확인 전화를 드리면서 견본주택 위치를 안내하고, 원하시는 타입과 층을 미리 확인해 두겠습니다. 급하시면 전화 주세요.</p>
+  <p class="lead">오실 날짜와 시간을 골라 주세요. 확인 전화를 드리면서 견본주택 위치를 안내하고, 원하시는 타입과 층을 미리 확인해 두겠습니다. 견본주택은 오전 10시부터 오후 5시까지 엽니다. 급하시면 전화 주세요.</p>
   </div>
   <form id="f" novalidate>
     <label class="f" for="fn">성함<input id="fn" type="text" autocomplete="name"></label>
@@ -598,7 +598,7 @@ html:not(.js) #ribbon,html:not(.js) #rows{display:none}
     <p class="f" id="vdl">방문 날짜</p>
     <div class="pick day" id="vd" role="radiogroup" aria-labelledby="vdl"></div>
     <p class="f" id="vtl">방문 시간</p>
-    <div class="pick slot" id="vt" role="radiogroup" aria-labelledby="vtl"><label><input type="radio" name="vt" value="오전"><span>오전<small>10~12시</small></span></label><label><input type="radio" name="vt" value="낮"><span>낮<small>12~3시</small></span></label><label><input type="radio" name="vt" value="오후"><span>오후<small>3~6시</small></span></label></div>
+    <div class="pick slot" id="vt" role="radiogroup" aria-labelledby="vtl"><label><input type="radio" name="vt" value="오전"><span>오전<small>10~12시</small></span></label><label><input type="radio" name="vt" value="낮"><span>낮<small>12~3시</small></span></label><label><input type="radio" name="vt" value="오후"><span>오후<small>3~5시</small></span></label></div>
     <p class="f" id="tyl">관심 타입</p>
     <div class="pick" role="radiogroup" aria-labelledby="tyl"><label><input type="radio" id="ty1" name="ty" value="121A"><span>121A</span></label><label><input type="radio" id="ty2" name="ty" value="121B"><span>121B</span></label><label><input type="radio" id="ty3" name="ty" value="미정" checked><span>아직 몰라요</span></label></div>
     <label class="ok" for="fa" id="okb"><input type="checkbox" id="fa"><span><b>개인정보 수집·이용에 동의합니다</b></span></label>
@@ -709,7 +709,7 @@ let mine=null;try{mine=JSON.parse(localStorage.getItem(KEY)||'null')}catch(_){}
 const say=t=>$('#fm').textContent=t,TEST=GF.FORM_ID?'':' (시험 화면이라 실제로 접수되지는 않았습니다)';
 if(mine&&mine.phone)say('이미 등록하셨습니다. 내용을 고치시려면 다시 적어 주세요.');
 $('#fp').oninput=e=>{const n=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=n.length<4?n:n.length<8?n.slice(0,3)+'-'+n.slice(3):n.slice(0,3)+'-'+n.slice(3,-4)+'-'+n.slice(-4)};
-(function(){const W=['일','월','화','수','목','금','토'],now=new Date(),st=now.getHours()>=17?1:0;let h='';
+(function(){const W=['일','월','화','수','목','금','토'],now=new Date(),st=now.getHours()>=16?1:0;let h='';
   for(let i=st;i<st+7;i++){const t=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),w=W[t.getDay()],top=i===0?'오늘':i===1?'내일':w+'요일';
     h+='<label><input type="radio" name="vd" value="'+(t.getMonth()+1)+'월 '+t.getDate()+'일('+w+')" data-s="'+t.getDate()+'('+w+')"><span><small>'+top+'</small>'+t.getDate()+'일</span></label>'}
   h+='<label><input type="radio" name="vd" value="미정" data-s="날짜미정"><span><small>아직</small>미정</span></label>';
@@ -723,7 +723,7 @@ $('#f').onsubmit=async e=>{e.preventDefault();const b=$('#fb');if(b.disabled)ret
   const vd=$('#f input[name=vd]:checked'),vt=$('#f input[name=vt]:checked');
   if(!vd){say('방문하실 날짜를 골라 주세요. 아직 못 정하셨으면 "미정"을 눌러 주세요.');$('#vd').scrollIntoView({block:'center',behavior:'smooth'});return}
   if(vd.value!=='미정'&&!vt){say('방문하실 시간을 골라 주세요.');$('#vt').scrollIntoView({block:'center',behavior:'smooth'});return}
-  const SL={'오전':'오전 10~12시','낮':'낮 12~3시','오후':'오후 3~6시'};
+  const SL={'오전':'오전 10~12시','낮':'낮 12~3시','오후':'오후 3~5시'};
   d.visit=vd.value==='미정'?'':vd.value+' '+SL[vt.value];d.vs=vd.value==='미정'?'날짜미정':vd.dataset.s+vt.value;
   d.memo=d.visit?'방문 희망 '+d.visit:'방문 날짜 미정(전화로 정하기)';
   if(!$('#fa').checked){say('개인정보 수집·이용에 동의해 주세요. 동의하셔야 등록됩니다.');const k=$('#okb');k.classList.remove('need');void k.offsetWidth;k.classList.add('need');k.scrollIntoView({block:'center',behavior:'smooth'});return}
