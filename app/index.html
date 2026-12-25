@@ -189,6 +189,20 @@ main{flex:1;min-height:0}
 .act button{min-height:48px;padding:0 18px;border:0;border-radius:11px;background:var(--deep);color:#fff;font-weight:600}
 mark{background:none;color:var(--gold);font-weight:700}
 
+/* 견적 이미지 */
+#qopen{min-height:46px;padding:0 16px;border:1.5px solid var(--deep);border-radius:11px;background:#fff;color:var(--deep);font-weight:700;white-space:nowrap}
+#quote{position:fixed;inset:0;z-index:35;background:var(--bg);overflow:auto}#quote[hidden]{display:none}
+.qw{display:grid;grid-template-columns:minmax(320px,400px) 1fr;gap:16px;height:100%;padding:14px;max-width:1200px;margin:0 auto}
+.qc{padding:16px;border-radius:14px;background:var(--card);overflow-y:auto}.qt{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.qt h2{font-size:21px;font-weight:700}
+#qclose{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--bg);font-weight:600}
+.qc h3,.qc label{display:block;margin:9px 0 4px;font-size:15px;font-weight:600}.qc .seg button small{display:block;font-size:13px;font-weight:400}
+.qc select,.qc input{display:block;width:100%;height:48px;margin-top:5px;padding:0 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-size:17px}
+.qc label[hidden]{display:none}.qb{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:10px}.qb button{min-height:54px;border:0;border-radius:12px;background:var(--deep);color:#fff;font-size:17px;font-weight:700}
+#qshare{background:#f1c479;color:#4d3a14}.qb button:disabled{background:var(--line);color:var(--mute)}.qb button[hidden]{display:none}
+.qp{min-height:0;overflow-y:auto;border-radius:14px;background:#dfe5e1;text-align:center;padding:16px}.qp img{width:min(100%,560px);box-shadow:0 6px 24px rgba(20,40,30,.18)}.qp img[hidden]{display:none}
+#qhint{margin-top:18vh;color:var(--mute)}
+@media(max-width:760px){.qw{display:block;height:auto;padding:8px}.qc{overflow:visible}.qp{margin-top:8px;padding:10px}#qhint{margin:20px 0}#sum #qopen{min-height:40px;padding:0 12px;font-size:15px}}
+
 @media(max-width:1200px) and (min-width:901px){
   #calc{grid-template-columns:236px minmax(340px,1.4fr) minmax(310px,1.1fr);gap:8px;padding:8px}
   #sum .eq .tot{font-size:31px}#sum{gap:6px 16px;padding:9px 16px}#sum .eq span,#sum .eq i{font-size:17px}
@@ -270,6 +284,17 @@ mark{background:none;color:var(--gold);font-weight:700}
 </main>
 </div>
 <div id="big" hidden><img src="data:," alt=""><button type="button">닫기</button></div>
+<div id="quote" role="dialog" aria-label="견적 이미지" hidden><div class="qw">
+  <div class="qc"><div class="qt"><h2>견적 이미지</h2><button type="button" id="qclose">닫기</button></div>
+    <h3>동</h3><div class="seg" id="qd"></div>
+    <label>층<select id="qf"></select></label>
+    <h3>호</h3><div class="seg" id="qh"></div>
+    <label>옵션<select id="qo"></select></label>
+    <label>손님 이름 (안 적으셔도 됩니다)<input id="qn" type="text" autocomplete="off" maxlength="12" placeholder="예) 김민수"></label>
+    <p class="note">대출과 금리는 자금 스케줄 화면에 맞춘 그대로 들어갑니다. 손님 이름은 앱에 남지 않습니다.</p>
+    <div class="qb"><button type="button" id="qsave">이미지 저장</button><button type="button" id="qshare">카톡으로 보내기</button></div></div>
+  <div class="qp"><p id="qhint">동, 층, 호를 고르면 견적 이미지가 여기에 나옵니다.</p><img id="qimg" alt="견적 이미지 미리보기" hidden></div>
+</div></div>
 <div id="toast" role="status" hidden></div>
 <div id="shade"></div>
 <aside id="ask" aria-label="질문 답 찾기">
