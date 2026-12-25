@@ -55,6 +55,13 @@ main{flex:1;min-height:0}
 #tower button{white-space:nowrap}#tower button b{font-weight:600}#tower button span{font-size:15px;color:var(--mute);text-align:right}
 #tower button[aria-pressed=true]{background:var(--green);border-left-color:#f1c479;color:#fff}
 #tower button[aria-pressed=true] span{color:#fff;font-weight:600}
+#tower button b i{margin-left:1px;padding:1px 5px;border-radius:6px;background:#f1c479;color:#4d3a14;font-style:normal;font-weight:700}
+#tower button.best{background:var(--goldbg);border-left-color:#d79a3c}
+#tower button.best[aria-pressed=true]{background:var(--green);border-left-color:#f1c479}
+#tower button small{display:block;font-size:14px;font-weight:600;line-height:1.25;color:var(--gold)}#tower button[aria-pressed=true] small{color:#ffdc9f}
+#gapBtn{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin:0 12px 8px;padding:0 14px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-size:15.5px;font-weight:600;text-align:left}#gapBtn[hidden]{display:none}
+#gapBtn::after{content:"";width:8px;height:8px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}#gapBtn[aria-expanded=true]::after{margin-top:4px;transform:rotate(-135deg)}
+#tower .gap b{color:var(--ink);white-space:nowrap}
 #tower .base{padding:9px 12px;border-left:9px solid #dfe6e2;font-size:14px;color:var(--mute);line-height:1.4}
 
 /* 옵션 */
@@ -228,7 +235,7 @@ mark{background:none;color:var(--gold);font-weight:700}
   <section class="col" aria-label="타입과 층">
     <h2>타입과 층</h2>
     <div class="seg" id="types"></div>
-    <div id="tower"></div>
+    <button id="gapBtn" type="button" aria-expanded="false" aria-controls="tower">층별 가격 차이</button><div id="tower"></div>
   </section>
   <section class="col" aria-label="옵션">
     <h2 id="oh">옵션</h2>
