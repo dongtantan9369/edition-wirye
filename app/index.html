@@ -83,6 +83,14 @@ main{flex:1;min-height:0}
 /* 자금 */
 #pay{padding:0 16px 16px}
 #loan{margin:0 14px 6px}
+.say{margin:0;padding:2px 0 10px;font-size:18px;line-height:1.6;font-weight:600;word-break:keep-all}
+.why{margin:0 0 14px;border:1.5px solid var(--line);border-radius:12px}
+.why summary{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 14px;font-size:16px;font-weight:700;cursor:pointer;list-style:none}
+.why summary::-webkit-details-marker{display:none}
+.why summary::after{content:"";width:9px;height:9px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.why[open] summary::after{margin-top:4px;transform:rotate(-135deg)}
+.eq{padding:0 14px 12px;font-size:15.5px;line-height:1.65;word-break:keep-all}.eq p{margin:0;padding:9px 0;border-top:1px solid var(--line)}
+.eq strong{font-weight:700;white-space:nowrap}.eq small{display:block;font-size:14px;color:var(--mute)}
 .stage{padding:12px 0 10px;border-bottom:1px solid var(--line)}
 .stage .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .stage .hd b{font-size:17px;font-weight:700}.stage .hd strong{font-size:21px;font-weight:700;white-space:nowrap}
