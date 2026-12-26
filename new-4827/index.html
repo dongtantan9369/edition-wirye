@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffffff">
-<link rel="preload" as="image" href="/img/hero_day.webp" media="(max-width:859px)">
-<link rel="preload" as="image" href="/v2/day.webp" media="(min-width:860px)">
+<link rel="preload" as="image" href="/v2/first_m.webp" media="(max-width:859px)">
+<link rel="preload" as="image" href="/v2/first.webp" media="(min-width:860px)">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <script>(function(d){d.classList.add('js');if(matchMedia('(pointer:coarse)').matches||innerWidth<700){var w=0,f=function(){var a=document.activeElement;if(document.fullscreenElement||document.webkitFullscreenElement||(w&&a&&a.tagName==='IFRAME'))return;if(Math.abs(innerWidth-w)>2){w=innerWidth;d.style.setProperty('--u',innerHeight/100+'px')}};f();addEventListener('resize',f)}})(document.documentElement)</script>
 <style>
@@ -47,7 +47,7 @@ h2 b{font-weight:700}
 #mb i{position:absolute;left:13px;width:22px;height:2px;background:var(--ink);transition:transform .25s,opacity .2s}
 #mb i:nth-child(1){top:17px}#mb i:nth-child(2){top:23px}#mb i:nth-child(3){top:29px}
 .mo #mb i:nth-child(1){transform:translateY(6px) rotate(45deg)}.mo #mb i:nth-child(2){opacity:0}.mo #mb i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-@media (max-width:1023px){
+@media (max-width:1199px){
   .tabs{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s;box-shadow:0 20px 40px rgba(20,30,35,.12)}
   .mo .tabs{visibility:visible;opacity:1;transform:none}
   .tabs ul{flex-direction:column;padding:6px 22px 18px}
@@ -56,23 +56,36 @@ h2 b{font-weight:700}
 }
 
 /* 첫 화면 */
-.hero{padding-top:var(--hh)}
-.reel{position:relative;height:calc(var(--u)*54);min-height:330px;overflow:hidden;background:#b9cfe0}
+.hero{position:relative}
+.reel{position:relative;height:calc(var(--u)*100 - 61px - env(safe-area-inset-bottom));min-height:440px;overflow:hidden;background:#7d7466}
 .reel img,.reel>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.reel img{object-position:50% 78%}
-.reel>video{opacity:0;transition:opacity .9s}
+.reel picture img{animation:drift 9s linear both}
+@keyframes drift{to{transform:scale(1.07)}}
+.reel>video,#still{opacity:0;transition:opacity .5s}
 .reel.on>video{opacity:1}
-.reel.done img{animation:calm 9s cubic-bezier(.2,.6,.2,1) both}
+#still{object-position:50% 78%;transition-duration:1.2s}
+.reel.done #still{opacity:1;animation:calm 9s cubic-bezier(.2,.6,.2,1) both}
 @keyframes calmp{from{transform:scale(1.32)}to{transform:scale(1.22)}}
 @keyframes calm{from{transform:scale(1.09)}to{transform:none}}
-.reel:before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,rgba(12,20,26,.6))}
-.reel .cg{z-index:2;position:absolute;left:14px;bottom:8px;right:112px;color:#fff;font-size:12.5px;line-height:1.45;text-shadow:0 1px 5px rgba(0,0,0,.75)}
-#again{z-index:2;position:absolute;right:10px;bottom:8px;min-height:40px;padding:0 13px;border:1px solid rgba(255,255,255,.75);border-radius:20px;background:rgba(20,28,33,.45);color:#fff;font-size:14px;font-weight:600;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
-.reel.done #again{opacity:1;pointer-events:auto}
-.intro{padding-top:20px}
-h1{font-size:33px;line-height:1.25;font-weight:700;letter-spacing:-.045em}
-h1 small{display:block;margin-bottom:2px;font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--pool)}
-.intro p{margin-top:6px;color:var(--sub)}
+.reel:after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(transparent,rgba(12,20,26,.42) 45%,rgba(12,20,26,.78));pointer-events:none}
+#pg{position:absolute;z-index:3;left:0;bottom:0;width:100%;height:3px;background:#fff;transform:scaleX(0);transform-origin:0 0}
+.reel.done #pg{opacity:0}
+.intro{position:absolute;z-index:2;left:0;right:0;bottom:16px;color:#fff;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.intro a,.intro button{pointer-events:auto;text-shadow:none}
+.intro .cg{margin-top:11px;color:#fff;font-size:12.5px;line-height:1.45;text-shadow:0 1px 5px rgba(0,0,0,.8)}
+.intro .pill{min-height:44px;border-color:rgba(255,255,255,.8);background:rgba(20,28,33,.4);color:#fff}
+.intro .hgo,#again,.pw{display:none}
+.reel.done~.intro #again{display:inline-flex}.reel.done~.intro #snd{display:none}
+#snd svg{width:19px;height:19px;margin-right:7px;flex:none}
+#snd .x{display:block}#snd .w{display:none}#snd[aria-pressed=true] .x{display:none}#snd[aria-pressed=true] .w{display:block}
+@media (max-width:859px){
+  .atop:not(.mo) #top{background:linear-gradient(rgba(12,20,26,.55),transparent) border-box;border-color:transparent;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+  .atop:not(.mo) #mb i{background:#fff}
+  #top{transition:background-color .25s,color .25s}
+}
+h1{font-size:34px;line-height:1.25;font-weight:700;letter-spacing:-.045em}
+h1 small{display:block;margin-bottom:2px;font-size:17px;font-weight:600;letter-spacing:-.02em}
+.intro p{margin-top:4px}
 .acts{display:flex;gap:8px;margin-top:15px}
 .acts .btn{flex:1;padding:0 8px;font-size:16.5px}
 
@@ -262,20 +275,16 @@ footer p+p{margin-top:5px}
   h2{font-size:48px;line-height:1.28}
   .btn{min-height:56px;padding:0 32px}
   .logo{font-size:23px}
-  .hero{position:relative;padding-top:0}
   .reel{height:calc(var(--u)*100);min-height:620px}
-  .reel img{object-position:50% 20%;transform-origin:0 0;transform:scale(1.22)}
-  .reel.done img{animation-name:calmp}
-  .reel:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(12,20,26,.68))}
-  .reel .cg{z-index:2;left:auto;right:140px;bottom:26px;font-size:13.5px}
-  .reel .cg{text-align:right}
-  #again{z-index:3;right:140px;bottom:56px}
-  .intro{position:absolute;z-index:2;left:0;right:0;bottom:56px;padding:0;color:#fff;pointer-events:none}
-  .intro a,.intro button{pointer-events:auto}
-  h1{font-size:72px;line-height:1.16}h1 small{color:#fff;font-size:26px;margin-bottom:8px}
-  .intro p{color:#eef2f3;font-size:21px}
+  #still{object-position:50% 20%;transform-origin:0 0;transform:scale(1.22)}
+  .reel.done #still{animation-name:calmp}
+  .reel:after{inset:40% 0 0;background:linear-gradient(transparent,rgba(12,20,26,.68))}
+  .intro{bottom:44px}
+  h1{font-size:72px;line-height:1.16}h1 small{font-size:26px;margin-bottom:8px}
+  .intro p{font-size:21px}
   .acts{margin-top:26px}.acts .btn{flex:none;padding:0 34px;font-size:18px}
-  .intro .btn:not(.y){border-color:#fff;color:#fff}
+  .intro .hgo{display:inline-flex}.ph{display:none}.pw{display:inline}.intro .pill{min-height:56px}
+  .intro .cg{margin-top:20px;font-size:13.5px}
   .facts{grid-template-columns:repeat(4,1fr);margin-top:64px}
   .facts div,.facts div:nth-child(even){padding:26px 0 26px 28px;border-right:1px solid var(--line)}.facts div:first-child{padding-left:0}.facts div:last-child{border-right:0}
   .facts dt{font-size:17px}.facts dd{font-size:29px}
@@ -318,7 +327,7 @@ footer p+p{margin-top:5px}
   #ev{left:auto;right:136px;bottom:28px;width:410px;box-shadow:0 20px 60px rgba(15,25,30,.32);transform:translateY(calc(100% + 40px))}
   #ev h2{font-size:29px}
 }
-@media (min-width:1024px){
+@media (min-width:1200px){
   #mb{display:none}
   .tabs a{display:flex;align-items:center;height:var(--hh);padding:0 17px;font-size:17.5px;font-weight:600}
   .tabs a.on{box-shadow:inset 0 -3px var(--pool);color:var(--pool)}
@@ -387,15 +396,17 @@ footer p+p{margin-top:5px}
 <main id="home0">
 <div class="hero">
   <div class="reel" id="reel">
-    <picture><source media="(min-width:860px)" srcset="/v2/day.webp"><img src="/img/hero_day.webp" alt="호반써밋 에디션 위례 조감도" fetchpriority="high"></picture>
-    <video id="hv" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-    <p class="cg">3D·CG 예상 모습으로 실제와 다를 수 있습니다.</p>
-    <button type="button" id="again">다시 보기</button>
+    <picture><source media="(min-width:860px)" srcset="/v2/first.webp"><img src="/v2/first_m.webp" alt="드론으로 찍은 호반써밋 에디션 위례 자리" fetchpriority="high"></picture>
+    <video id="hv" muted playsinline preload="auto" aria-label="호반써밋 에디션 위례 3D 영상" tabindex="-1"></video>
+    <script>(function(v,n){if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(n&&n.saveData)){v.muted=true;v.autoplay=true;v.src=innerWidth>=860?'/v2/full.mp4':'/v2/full_m.mp4'}})(document.getElementById('hv'),navigator.connection)</script>
+    <img id="still" alt="호반써밋 에디션 위례 조감도">
+    <i id="pg" aria-hidden="true"></i>
   </div>
   <div class="intro"><div class="wrap">
     <h1><small>호반써밋 에디션 위례</small>위례에 48층 랜드마크</h1>
     <p>전용 121㎡ 주거형 오피스텔, 선착순 계약중</p>
-    <div class="acts"><a class="btn y" href="#reg">방문 예약</a><button type="button" class="btn" data-film>3D 영상 보기</button></div>
+    <div class="acts"><a class="btn y hgo" href="#reg">방문 예약</a><button type="button" class="btn pill" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="x" d="M16 9.5l5 5m0-5l-5 5"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/></svg><span>소리 켜기</span></button><button type="button" class="btn pill" id="again">영상 보기</button><button type="button" class="btn pill" data-film><span class="ph">가로로</span><span class="pw">영상</span>&nbsp;크게 보기</button></div>
+    <p class="cg">3D·CG 예상 모습으로 실제와 다를 수 있습니다.</p>
   </div></div>
 </div>
 
@@ -554,7 +565,7 @@ footer p+p{margin-top:5px}
 </main>
 <footer><div class="wrap">
   <p class="fn">호반써밋 에디션 위례</p>
-  <dl><div><dt>시행·시공</dt><dd>(주)호반건설</dd></div><div><dt>분양대금 수납</dt><dd>우리자산신탁(주)</dd></div><div><dt>분양대행사</dt><dd>조우석 팀장 <a class="num" href="tel:01025089369">010-2508-9369</a></dd></div></dl>
+  <dl><div><dt>시행·시공</dt><dd>(주)호반건설</dd></div><div><dt>분양대금 수납</dt><dd>우리자산신탁(주)</dd></div><div><dt>분양대행사</dt><dd>(주)씨엘케이 <a class="num" href="tel:01025089369">2508-9369</a></dd></div></dl>
   <p>이 페이지의 조감도, 투시도, 평면, 3D 영상 등은 이해를 돕기 위한 것으로 실제 시공된 모습과 다를 수 있습니다.</p>
   <p>안내한 개발, 교통 계획은 관계기관이 정하는 일이라 일정이 바뀌거나 늦어지거나 취소될 수 있습니다.</p>
   <p>이 건물은 주거형 오피스텔입니다. 면적, 시설, 일정 등 분양 조건은 바뀔 수 있으니 분양광고와 계약서로 꼭 확인하시기 바랍니다.</p>
@@ -982,14 +993,19 @@ addEventListener('scroll',spy,{passive:true});spy();
 
 const eye=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');eye.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('.see').forEach(e=>eye.observe(e));
 
-/* 첫 화면: 조감도 → 드론 영상에서 건물이 솟는 장면 → 조감도로 마무리 */
-const reel=$('#reel'),hv=$('#hv');
-const play=()=>{reel.classList.remove('done');hv.currentTime=0;hv.play().then(()=>reel.classList.add('on')).catch(()=>{})};
-if(CALM||SAVE)reel.classList.add('done');
-else{hv.src=PC?'/v2/hero.mp4':'/v2/hero_m.mp4';hv.addEventListener('canplaythrough',()=>setTimeout(play,900),{once:true});hv.load()}
-hv.onended=()=>{reel.classList.remove('on');reel.classList.add('done')};
-$('#again').onclick=()=>{if(!hv.src)hv.src=PC?'/v2/hero.mp4':'/v2/hero_m.mp4';play()};
-new IntersectionObserver(([e])=>{if(!reel.classList.contains('on'))return;e.isIntersecting?hv.play().catch(()=>{}):hv.pause()}).observe(reel);
+/* 첫 화면: 드론 첫 장면 → 전체 영상(소리 없이 바로 시작) → 조감도로 마무리 */
+const reel=$('#reel'),hv=$('#hv'),still=$('#still'),snd=$('#snd'),again=$('#again');let away=false;
+const last=()=>{if(!still.src)still.src=PC?'/v2/day.webp':'/img/hero_day.webp'},end=()=>{last();reel.classList.remove('on');reel.classList.add('done')};
+const sound=on=>{hv.muted=!on;snd.setAttribute('aria-pressed',on);snd.lastElementChild.textContent=on?'소리 끄기':'소리 켜기'};
+const roll=()=>{if(!hv.src)hv.src=PC?'/v2/full.mp4':'/v2/full_m.mp4';return hv.play()};
+hv.addEventListener('playing',()=>{reel.classList.remove('done');reel.classList.add('on')});
+hv.ontimeupdate=()=>{if(!hv.duration)return;$('#pg').style.transform='scaleX('+hv.currentTime/hv.duration+')';if(hv.currentTime>hv.duration-12)last()};
+hv.onended=()=>{again.textContent='다시 보기';end()};
+if(hv.src){if(!hv.paused&&hv.readyState>2)reel.classList.add('on');roll().catch(e=>{if(e.name==='NotAllowedError')end()})}else end();
+snd.onclick=()=>{sound(hv.muted);roll().catch(()=>{})};
+again.onclick=()=>{hv.currentTime=0;roll().catch(()=>{})};
+new IntersectionObserver(([e])=>{away=!e.isIntersecting;if(!reel.classList.contains('on'))return;away||root.classList.contains('film')?hv.pause():hv.play().catch(()=>{})},{threshold:.12}).observe(reel);
+const atop=()=>root.classList.toggle('atop',scrollY<50);addEventListener('scroll',atop,{passive:true});atop();
 
 /* 창밖 사계절: 보일 때만 받고 틀기 */
 const sv=$('#sv'),sb=$$('#sbt button'),AT=[0,2.6,4.2,6.3];let hold=0;
@@ -1001,8 +1017,8 @@ new IntersectionObserver(([e])=>{if(e.isIntersecting){if(CALM||SAVE)return;if(!s
 const cl=$('#club');$$('#arr button').forEach((b,i)=>b.onclick=()=>cl.scrollBy({left:(i?1:-1)*624,behavior:'smooth'}));
 
 /* 3D 영상 크게 보기 */
-const fv=$('#fv');window.filmClose=()=>{fv.pause();$('#film').classList.remove('vr');$('#vrf').contentWindow.location.replace('about:blank');root.classList.remove('film')};
-$$('[data-film]').forEach(b=>b.onclick=()=>{if(!fv.src)fv.src='/v2/film.mp4';$('#film').classList.remove('vr');root.classList.add('film');evOff();fv.play().catch(()=>{});$('#fvC').focus()});
+const fv=$('#fv');window.filmClose=()=>{fv.pause();$('#film').classList.remove('vr');$('#vrf').contentWindow.location.replace('about:blank');root.classList.remove('film');if(reel.classList.contains('on')&&!away)hv.play().catch(()=>{})};
+$$('[data-film]').forEach(b=>b.onclick=()=>{if(!fv.src)fv.src='/v2/film.mp4';$('#film').classList.remove('vr');root.classList.add('film');hv.pause();evOff();fv.play().catch(()=>{});$('#fvC').focus()});
 $('#vrb').onclick=()=>{$('#film').classList.add('vr');root.classList.add('film');evOff();$('#vrf').contentWindow.location.replace('https://xn----vq9eh5f58e3bu16bsvd34fk5c121d.com/vr/'+$('#hType [aria-pressed=true]').dataset.t.toLowerCase()+'.html');$('#fvC').focus()};
 $('#hType').addEventListener('click',()=>$('#vrb').textContent=$('#hType [aria-pressed=true]').dataset.t+' 360도로 둘러보기');
 $('#fvC').onclick=filmClose;addEventListener('keydown',e=>{if(e.key==='Escape'){if(root.classList.contains('film'))filmClose();else evOff()}});
@@ -1014,7 +1030,9 @@ $('#evb').innerHTML=on?'<h2>견본주택 <b>방문 이벤트</b></h2><p class="d
 :'<h2>견본주택 <b>방문 예약</b></h2><p class="lead">원하시는 타입과 층을 미리 확인해 두고 안내해 드립니다. 오전 10시부터 오후 5시까지 엽니다.</p><div class="acts"><a class="btn y" href="#reg">방문 예약</a><a class="btn" href="tel:01025089369">전화하기</a></div>';
 function evOff(){ev.classList.remove('on')}window.evOff=evOff;
 let off='';try{off=localStorage.getItem(EK)||''}catch(_){}
-if(off!==day&&!/^#(form|reg)$/.test(location.hash))setTimeout(()=>{if(!root.classList.contains('cbon')&&!root.classList.contains('film')&&$('#reg').getBoundingClientRect().top>innerHeight&&!/^(INPUT|IFRAME)$/.test(document.activeElement.tagName))ev.classList.add('on')},PC?2500:3500);
+const evOn=()=>{if(!root.classList.contains('cbon')&&!root.classList.contains('film')&&$('#reg').getBoundingClientRect().top>innerHeight&&!/^(INPUT|IFRAME)$/.test(document.activeElement.tagName))ev.classList.add('on')};
+if(off!==day&&!/^#(form|reg)$/.test(location.hash)){if(innerWidth>=1200)setTimeout(evOn,2500);else{   /* 휴대폰은 영상을 가리지 않게, 내리기 시작하면 한 번 */
+  const go=()=>{if(scrollY<innerHeight*.18)return;removeEventListener('scroll',go);evOn()};addEventListener('scroll',go,{passive:true})}}
 $('#evC').onclick=evOff;$('#evN').onclick=()=>{try{localStorage.setItem(EK,day)}catch(_){}evOff()};$('#cbOpen').addEventListener('click',evOff);$$('#ev a').forEach(a=>a.addEventListener('click',evOff));
 })();
 
