@@ -725,7 +725,7 @@ $('#evb').innerHTML=on?'<h2>견본주택 <b>방문 이벤트</b></h2><p class="d
 function evOff(){ev.classList.remove('on')}window.evOff=evOff;
 let off='';try{off=localStorage.getItem(EK)||''}catch(_){}
 const evOn=()=>{if(!root.classList.contains('cbon')&&!root.classList.contains('film')&&$('#reg').getBoundingClientRect().top>innerHeight&&!/^(INPUT|IFRAME)$/.test(document.activeElement.tagName))ev.classList.add('on')};
-if(off!==day&&!/^#(form|reg)$/.test(location.hash)){if(innerWidth>=1200)setTimeout(evOn,2500);else{   /* 휴대폰은 영상을 가리지 않게, 내리기 시작하면 한 번 */
+if(off!==day&&!/^#(form|reg|price|home)$/.test(location.hash)){if(innerWidth>=1200)setTimeout(evOn,2500);else{   /* 휴대폰은 영상을 가리지 않게, 내리기 시작하면 한 번 */
   const go=()=>{if(scrollY<innerHeight*.18)return;removeEventListener('scroll',go);evOn()};addEventListener('scroll',go,{passive:true})}}
 $('#evC').onclick=evOff;$('#evN').onclick=()=>{try{localStorage.setItem(EK,day)}catch(_){}evOff()};$('#callme').addEventListener('click',evOff);
 /* 전화상담받기 단추는 신청 칸에서 전화상담을, 방문 예약 단추는 방문 예약을 골라 둔다 */
@@ -739,7 +739,7 @@ if('scrollRestoration' in H)H.scrollRestoration='manual';
 if(!H.state||!H.state.ed)H.replaceState({ed:1,base:1,y:0},'',location.pathname+location.search);
 else if(!H.state.base&&!H.state.chat)addEventListener('load',()=>scrollTo(0,H.state.y||0));
 /* 예전 주소 #form, #reg 로 들어오면 등록 칸으로 */
-if(/^#(form|reg)$/.test(HASH))addEventListener('load',()=>setTimeout(()=>scrollTo(0,$('#reg').getBoundingClientRect().top+scrollY-$('#top').offsetHeight),50));
+if(/^#(form|reg|price|home)$/.test(HASH))addEventListener('load',()=>setTimeout(()=>scrollTo(0,$(HASH==='#form'?'#reg':HASH).getBoundingClientRect().top+scrollY-$('#top').offsetHeight),50));
 const keep=()=>{const s=H.state;if(s&&s.ed&&!s.base&&!s.chat)H.replaceState({...s,y:scrollY},'')};
 /* 조금이라도 내려갔으면 뒤로가기 한 번은 맨 위로 */
 addEventListener('scroll',()=>{const s=H.state;if(s&&s.base&&scrollY>innerHeight*.5){H.pushState({ed:1,y:scrollY},'');cur=H.state}},{passive:true});
