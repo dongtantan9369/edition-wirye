@@ -721,9 +721,10 @@ $('#hType').addEventListener('click',()=>$('#vrb').textContent=$('#hType [aria-p
 $('#fvC').onclick=filmClose;addEventListener('keydown',e=>{if(e.key==='Escape'){if(root.classList.contains('film'))filmClose();else evOff()}});
 
 /* 방문 안내 창. 이벤트 기간이 지나면 선물 안내가 저절로 빠지고 방문 예약 안내만 남는다 */
-const EV={from:'2026-12-26',to:'2026-12-27'},day=new Date(Date.now()+9*36e5).toISOString().slice(0,10),ev=$('#ev'),EK='ed_ev_off';
+/* 12-28: 코스트코 상품권. 끝나는 날이 정해지면 to 를 그 날짜로 바꾸면 다음 날부터 저절로 빠진다 */
+const EV={from:'2026-12-28',to:'2099-12-31'},day=new Date(Date.now()+9*36e5).toISOString().slice(0,10),ev=$('#ev'),EK='ed_ev_off';
 const on=day>=EV.from&&day<=EV.to;
-$('#evb').innerHTML=on?'<h2>견본주택 <b>방문 이벤트</b></h2><p class="d num">12월 26일(토)~27일(일)</p><ul><li>고급 프라이팬 증정</li><li>미니 케이크 증정<small>선착순 50팀</small></li></ul><p class="note">전화로 예약하고 오셔서 조우석 팀장과 상담을 마치신 분께 드립니다. 이미 계약하신 분은 제외되며, 소진되면 일찍 끝날 수 있습니다.</p><p class="rs">관심등록하고 계약하신 분께 <b>리솜리조트 이용권</b> <span style="white-space:nowrap">(2년간, 이용 횟수는 상담 때 안내)</span></p><div class="acts"><a class="btn y" href="tel:01025089369">전화로 예약</a><a class="btn" href="#reg">방문 예약</a></div>'
+$('#evb').innerHTML=on?'<h2>견본주택 <b>방문예약 선물</b></h2><p class="d num">12월 29일부터 연말연초 기간</p><ul><li style="font-size:23px;font-weight:700;line-height:1.35">코스트코 상품권 1장<small style="display:block;margin:2px 0 0;font-size:16px">미리 예약하고 방문하시는 분께 드립니다</small></li></ul><p class="note">오시기 전에 꼭 먼저 연락 주시고, 현장에서 조우석 팀장을 찾아주셔야 받으실 수 있습니다.</p><p class="rs">관심등록하고 계약하신 분께 <b>리솜리조트 이용권</b> <span style="white-space:nowrap">(2년간, 이용 횟수는 상담 때 안내)</span></p><div class="acts"><a class="btn y" href="tel:01025089369">전화로 예약</a><a class="btn" href="#reg">방문 예약</a></div>'
 :'<h2>견본주택 <b>방문 예약</b></h2><p class="lead">원하시는 타입과 층을 미리 확인해 두고 안내해 드립니다. 오전 10시부터 오후 5시까지 엽니다.</p><p class="rs">관심등록하고 계약하신 분께 <b>리솜리조트 이용권</b> <span style="white-space:nowrap">(2년간, 이용 횟수는 상담 때 안내)</span></p><div class="acts"><a class="btn y" href="#reg">방문 예약</a><a class="btn" href="tel:01025089369">전화하기</a></div>';
 function evOff(){ev.classList.remove('on')}window.evOff=evOff;
 let off='';try{off=localStorage.getItem(EK)||''}catch(_){}
