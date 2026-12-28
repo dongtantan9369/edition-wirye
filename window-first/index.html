@@ -56,8 +56,8 @@ h2{font-size:30px;line-height:1.32;font-weight:300;letter-spacing:-.04em}h2 b{fo
 h1{font-size:38px;line-height:1.22;font-weight:700;letter-spacing:-.045em}
 h1 small{display:block;margin-bottom:4px;font-size:17px;font-weight:600;letter-spacing:-.02em}
 .intro p{margin-top:8px}.intro .cg{margin-top:12px;font-size:12.5px;line-height:1.45}
-.acts{display:flex;gap:8px;margin-top:16px}.acts .btn{flex:1;padding:0 8px;text-shadow:none}
-.acts .pill{border-color:rgba(255,255,255,.8);background:rgba(20,28,33,.4);color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.acts .btn{flex:1;padding:0 8px;text-shadow:none}
+.acts .home{flex:1 0 100%}.acts .pill{border-color:rgba(255,255,255,.8);background:rgba(20,28,33,.4);color:#fff}
 
 .main{display:flex;flex-direction:column;background:var(--mist)}
 #reg{padding:52px 0 56px}
@@ -90,9 +90,9 @@ h1 small{display:block;margin-bottom:4px;font-size:17px;font-weight:600;letter-s
 .who{margin-top:26px;color:var(--sub)}.who b{color:var(--ink)}
 footer{padding:40px 0 calc(96px + env(safe-area-inset-bottom));font-size:14px;line-height:1.65;color:#667079}
 footer .fn{font-size:16px;font-weight:700;color:var(--ink)}footer p+p{margin-top:5px}
-.bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1.7fr;padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line);transform:translateY(105%);transition:transform .3s}
+.bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr 1.5fr;padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line);transform:translateY(105%);transition:transform .3s}
 .bar.on{transform:none}
-.bar a{display:flex;align-items:center;justify-content:center;min-height:60px;font-size:17px;font-weight:700;letter-spacing:-.03em;text-decoration:none}.bar .y{background:var(--pool);color:#fff}
+.bar a{display:flex;align-items:center;justify-content:center;min-height:60px;font-size:17px;font-weight:700;letter-spacing:-.03em;text-decoration:none}.bar .h{border-right:1px solid var(--line)}.bar .y{background:var(--pool);color:#fff}
 
 @media (min-width:860px){
   :root{--hh:76px}body{font-size:18px}.wrap{padding:0 40px}
@@ -135,7 +135,7 @@ footer .fn{font-size:16px;font-weight:700;color:var(--ink)}footer p+p{margin-top
 <div class="intro"><div class="wrap">
 <h1><small>호반써밋 에디션 위례 분양</small>내 집 창밖,<br>3D로 보기</h1>
 <p>위례 48층 주거형 오피스텔.<br>동·층·호수를 고르면 그 집 창밖이 보입니다.</p>
-<div class="acts"><a class="btn y" href="#reg">3D 링크 받기</a><a class="btn pill" href="#demo">미리 보기</a></div>
+<div class="acts"><a class="btn y" href="#reg">3D 링크 받기</a><a class="btn pill" href="#demo">미리 보기</a><a class="btn pill home" href="https://edition-wirye.com/">홈페이지 보기</a></div>
 <p class="cg">3D 예상 모습으로 실제와 다를 수 있습니다.</p>
 </div></div>
 </div>
@@ -177,7 +177,7 @@ footer .fn{font-size:16px;font-weight:700;color:var(--ink)}footer p+p{margin-top
 <p>분양대행 (주)씨엘케이 <br>분양 상담 조우석 팀장 <a class="num" style="white-space:nowrap" href="tel:01025089369">010-2508-9369</a><br>3D 제작 담백한 부동산</p>
 <p>분양 홈페이지 배치도·평면도와 공개 지도 자료로 만든 참고용 3D입니다. 층 높이·창 높이는 추정이며 실제와 다를 수 있습니다.</p>
 <p>지도 © OpenStreetMap · Overture · Mapzen</p></div></footer>
-<div class="bar" id="bar"><a href="tel:01025089369">전화하기</a><a class="y" href="#reg">3D 링크 받기</a></div>
+<div class="bar" id="bar"><a class="h" href="https://edition-wirye.com/">홈페이지</a><a href="tel:01025089369">전화하기</a><a class="y" href="#reg">3D 링크 받기</a></div>
 <script>
 (function(){
   var FORM="https://docs.google.com/forms/d/e/1FAIpQLSdbbFREBaPp9DqIyUnWFLy3IgQFdKlmlarFE0PG_oO28P-M9w/formResponse";
