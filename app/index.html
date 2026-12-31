@@ -163,6 +163,26 @@ main{flex:1;min-height:0}
   .mt th,.mt td{padding-left:9px;padding-right:9px}.bar{--bw:100;min-width:0}.mt .up{display:none}.know{grid-template-columns:1fr}
 }
 @media(min-width:641px) and (max-width:1199px){.mt .up{display:none}.bar{--bw:120;min-width:0}}
+/* 커뮤니티 */
+#commu{height:100%;overflow-y:auto;padding:18px 20px 32px}
+#cseg{max-width:760px;margin-bottom:6px;background:#dfe7e2}
+.cg{padding-top:16px}.cg h3{font-size:20px;font-weight:700}.cg>p{margin:2px 0 10px;color:var(--mute)}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cc{border-radius:14px;overflow:hidden;background:#fff}.cc.w{grid-column:span 2}
+.ph{display:block;width:100%;padding:0;border:0;background:#dfe6e2;cursor:zoom-in}.ph img{display:block;width:100%;height:250px;object-fit:cover}
+.cc div{padding:12px 14px 14px}.cc b{display:block;font-size:17px;font-weight:700}.cc span{display:block;margin-top:2px;font-size:15.5px;line-height:1.5;color:var(--mute)}
+.cg .more{margin:14px 0 0;color:var(--ink);padding:12px 14px;border-radius:12px;background:var(--tint);line-height:1.6}
+.cpl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:14px;align-items:start}
+.cpl .ph{border-radius:14px;overflow:hidden;background:#fff}.cpl .ph img{height:auto;object-fit:contain}
+.leg{padding:14px 16px;border-radius:14px;background:#fff}.leg h4{margin:12px 0 4px;font-size:15px;font-weight:700}.leg h4:first-child{margin-top:0}
+.leg ol{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:15px}.leg li{display:flex;gap:7px;line-height:1.4}
+.leg i{flex:none;width:22px;height:22px;border-radius:50%;color:#fff;font:700 13px/22px P,sans-serif;text-align:center}.leg .l1 i{background:#2c4a1c}.leg .l2 i{background:#43795a}.leg .l3 i{background:#5f6f82}
+.vs{width:100%;table-layout:fixed;border-collapse:collapse;border-radius:14px;overflow:hidden;background:#fff}.vs th,.vs td{padding:8px 6px;border-bottom:1px solid #e4eae6;text-align:center;font-weight:400}.vs thead th{font-size:15px;font-weight:600;line-height:1.35;border-bottom:1.5px solid var(--ink)}
+.vs thead th:first-child{width:26%}.vs tbody th{padding-left:14px;text-align:left;font-weight:600}.vs .e{background:var(--tint);color:var(--deep);font-weight:700}.vs .no{color:#6f7b75}
+.cc:only-child{grid-column:span 2}.cc:only-child .ph img{height:420px;object-position:50% 62%}
+@media(max-width:1000px){.cc.w:not(:first-child){grid-column:auto}.cgrid>.cc:nth-child(3):last-child{grid-column:span 2}.cgrid{grid-template-columns:1fr 1fr}.cpl{grid-template-columns:1fr}.ph img{height:220px}}
+@media(max-width:900px){#commu{height:auto}}
+@media(max-width:640px){#commu{padding:14px 12px 28px}.cgrid{grid-template-columns:1fr}.cgrid>.cc.cc.cc:nth-child(n){grid-column:auto}.ph img,.cc:only-child .ph img{height:auto;aspect-ratio:3/2}.cpl .ph img{aspect-ratio:auto}#cseg{flex-wrap:wrap}#cseg button{flex:1 0 30%}.vs{font-size:14.5px}.vs thead th{font-size:12.5px}.vs thead th:first-child{width:31%}.vs th,.vs td{padding:8px 2px}.vs tbody th{padding-left:10px}}
 #toast{position:fixed;left:50%;bottom:28px;z-index:40;transform:translateX(-50%);width:max-content;max-width:90vw;padding:14px 20px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600}
 
 /* 질문 답 */
@@ -252,7 +272,7 @@ mark{background:none;color:var(--gold);font-weight:700}
   #items img{max-height:none;width:100%}
 }
 @media(max-width:640px){
-  header{padding:8px 8px;gap:2px}header button,header a{padding:0 9px;font-size:15px}#brand{width:100%;font-size:16px}
+  header{padding:8px 8px;gap:2px}header button,header a{flex:1 1 auto;justify-content:center;padding:0 5px;font-size:14px}.wide{display:none}#brand{width:100%;font-size:16px}#brand:has(+#inst:not([hidden])){width:auto;flex:1 0 calc(100% - 72px)}#inst{flex:none;min-height:26px}
   #sum{top:88px;padding:8px 14px}#sum .pick b{font-size:17px;display:inline}#sum .pick span{display:none}
   #sum .eq{width:100%;justify-content:space-between;gap:6px}#sum .eq span,#sum .eq i{font-size:14px}#sum .eq small{font-size:13px}#sum .eq .tot{font-size:21px}
   #calc{padding:8px}#opts{gap:5px}#opts button{padding:6px 7px}#items li{grid-template-columns:92px 1fr}
@@ -273,8 +293,9 @@ mark{background:none;color:var(--gold);font-weight:700}
   <button type="button" id="inst" hidden>앱 설치</button>
   <button type="button" data-v="calc" aria-current="page">금액·옵션</button>
   <button type="button" data-v="market">주변 시세</button>
+  <button type="button" data-v="commu">커뮤니티</button>
   <a id="v3d" href="https://edition-wirye.com/window/" target="_blank" rel="noopener">3D 보기</a>
-  <button type="button" class="q" id="askOpen">질문 답 찾기</button>
+  <button type="button" class="q" id="askOpen">질문 답<span class="wide">&nbsp;찾기</span></button>
 </header>
 <div id="sum" aria-live="polite"></div>
 <main>
@@ -313,6 +334,12 @@ mark{background:none;color:var(--gold);font-weight:700}
     </div>
     <div id="mbody"></div>
   </div>
+</div></div>
+<div id="commu" hidden><div class="mw">
+  <h2>커뮤니티 "더 라운지"</h2>
+  <p class="lead">사진과 배치도를 누르면 크게 보입니다.</p>
+  <div class="seg" id="cseg" role="group" aria-label="커뮤니티 분류"></div>
+  <div id="cbody"></div>
 </div></div>
 </main>
 </div>
