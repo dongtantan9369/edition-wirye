@@ -281,6 +281,12 @@ mark{background:none;color:var(--gold);font-weight:700}
   .mt tr.on{background:var(--goldbg);box-shadow:inset 5px 0 0 #d79a3c}.mt tr.on td,.mt tr.on td:first-child{background:none;box-shadow:none}
   .far{padding:0 9px;font-size:13px}.zoom button{padding:0 10px}
 }
+/* 관리자 탭: 내용은 비밀번호를 넣어야 풀림 */
+#admin{height:100%}#afr{display:block;width:100%;height:100%;border:0;background:var(--bg)}
+#alock{width:min(340px,88vw);margin:14vh auto 0;display:grid;gap:10px}#alock h2{font-size:24px;margin-bottom:8px}#alock label{font-weight:600}#alock input{height:56px;padding:0 16px;border:2px solid var(--deep);border-radius:12px;font-size:22px;background:#fff}#alock button{height:54px;border:0;border-radius:12px;background:var(--deep);color:#fff;font-size:18px;font-weight:700}#alock p{min-height:1.5em;color:#8c2f1b}
+@media(max-width:900px){#admin{height:calc(100dvh - var(--hh,60px))}}
+@media(max-width:900px) and (min-width:641px){header button,header a{padding:0 10px}}
+@media(max-width:640px){#brand{order:-3;width:auto;flex:1 0 calc(100% - 58px)}#brand:has(+#inst:not([hidden])){flex:1 0 calc(100% - 132px)}#inst{order:-2}header [data-v=admin]{order:-1;flex:none;min-height:26px;padding:0 6px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #lock{width:min(340px,88vw);margin:22vh auto 0;display:grid;gap:10px}#lock h1{font-size:24px;margin-bottom:8px}#lock label{font-weight:600}#lock input{height:56px;padding:0 16px;border:2px solid var(--deep);border-radius:12px;font-size:22px;background:#fff}#lock button{height:54px;border:0;border-radius:12px;background:var(--deep);color:#fff;font-size:18px;font-weight:700}#lock p{min-height:1.5em;color:#8c2f1b}
 </style>
@@ -294,6 +300,7 @@ mark{background:none;color:var(--gold);font-weight:700}
   <button type="button" data-v="calc" aria-current="page">금액·옵션</button>
   <button type="button" data-v="market">주변 시세</button>
   <button type="button" data-v="commu">커뮤니티</button>
+  <button type="button" data-v="admin">관리자</button>
   <a id="v3d" href="https://edition-wirye.com/window/" target="_blank" rel="noopener">3D 보기</a>
   <button type="button" class="q" id="askOpen">질문 답<span class="wide">&nbsp;찾기</span></button>
 </header>
@@ -341,6 +348,10 @@ mark{background:none;color:var(--gold);font-weight:700}
   <div class="seg" id="cseg" role="group" aria-label="커뮤니티 분류"></div>
   <div id="cbody"></div>
 </div></div>
+<div id="admin" hidden>
+  <form id="alock" hidden><h2>관리자 탭</h2><label for="apw">비밀번호</label><input id="apw" type="password" inputmode="numeric" autocomplete="off"><button>열기</button><p id="amsg" role="status"></p></form>
+  <iframe id="afr" title="오피스텔과 아파트 비교" hidden></iframe>
+</div>
 </main>
 </div>
 <div id="big" hidden><img src="data:," alt=""><button type="button">닫기</button></div>
